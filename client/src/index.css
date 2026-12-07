@@ -1,0 +1,296 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------
+   Identidade Visual - Liga dos Campeões da Prevenção
+   --------------------------------------------------------------- */
+:root {
+  --night-900: #060b19;
+  --night-800: #0b132b;
+  --surface: #111c3a;
+  --border: #1e2f5c;
+  --electric: #2563eb;
+  --electric-light: #38bdf8;
+  --gold: #f59e0b;
+  --silver: #cbd5e1;
+  --safe: #10b981;
+  --warning: #eab308;
+  --danger: #ef4444;
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' fill='%23fff'%3E%3Cpath opacity='.10' d='M60 30l7 20h21l-17 13 6 20-17-12-17 12 6-20-17-13h21z'/%3E%3Cpath opacity='.07' d='M240 190l11 31h33l-27 20 10 32-27-19-27 19 10-32-27-20h33z'/%3E%3Ccircle opacity='.5' cx='180' cy='60' r='1.4'/%3E%3Ccircle opacity='.35' cx='290' cy='120' r='1'/%3E%3Ccircle opacity='.4' cx='40' cy='220' r='1.2'/%3E%3Ccircle opacity='.3' cx='130' cy='280' r='1'/%3E%3C/svg%3E"),
+    radial-gradient(900px 600px at 50% -5%, rgba(53, 130, 255, 0.55), transparent 70%),
+    radial-gradient(700px 500px at 100% 100%, rgba(229, 0, 125, 0.18), transparent 70%),
+    linear-gradient(180deg, #06184f 0%, #020a2e 100%);
+  background-attachment: fixed;
+  background-color: #020a2e;
+  color: #f8fafc;
+  font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-white/15 bg-night-700/70 p-5 shadow-lg backdrop-blur;
+  }
+
+  .display {
+    font-family: 'Montserrat', system-ui, sans-serif;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 font-semibold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn border border-white/40 bg-gradient-to-r from-electric-light to-electric text-night-900 shadow-glow hover:brightness-110;
+  }
+
+  .btn-gold {
+    @apply btn bg-gold text-night-900 shadow-trophy hover:bg-gold-light;
+  }
+
+  .btn-ghost {
+    @apply btn border border-night-600 bg-transparent font-medium text-silver hover:bg-night-700;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold;
+  }
+
+  .quiz-bg {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' fill='%23fff'%3E%3Cpath opacity='.10' d='M60 30l7 20h21l-17 13 6 20-17-12-17 12 6-20-17-13h21z'/%3E%3Cpath opacity='.07' d='M240 190l11 31h33l-27 20 10 32-27-19-27 19 10-32-27-20h33z'/%3E%3Ccircle opacity='.5' cx='180' cy='60' r='1.4'/%3E%3Ccircle opacity='.35' cx='290' cy='120' r='1'/%3E%3Ccircle opacity='.4' cx='40' cy='220' r='1.2'/%3E%3Ccircle opacity='.3' cx='130' cy='280' r='1'/%3E%3C/svg%3E"), radial-gradient(circle at 50% 35%, #1f4fbf 0%, #071a55 55%, #020a2e 100%);
+  }
+
+  /* Título prateado da Liga */
+  .liga-title {
+    font-family: 'Cinzel', Georgia, serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    background: linear-gradient(180deg, #ffffff 35%, #a9bbe0 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-night-600 bg-night-900 px-4 py-3 text-base text-white outline-none transition focus:border-electric-light focus:ring-2 focus:ring-electric/40;
+  }
+}
+
+/* ---------------------------------------------------------------
+   Animações (respeitam "prefers-reduced-motion")
+   --------------------------------------------------------------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slam {
+  0% {
+    opacity: 0;
+    transform: translateY(-40px) rotate(-12deg) scale(1.15);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(0) rotate(3deg) scale(1);
+  }
+  80% {
+    transform: rotate(-2deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-7px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translate3d(0, -14px, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--dx, 0), 280px, 0) rotate(var(--rot, 540deg));
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* Número que "salta" ao mudar de valor. */
+@keyframes bump {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.4);
+  }
+  60% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Linha do placar entrando pela lateral. */
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Alternativa do desafio entrando em cascata. */
+@keyframes opt-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Brilho que corre na barra de progresso. */
+@keyframes shimmer {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(340%);
+  }
+}
+
+/* Pulso de destaque (linha do próprio jogador / líder). */
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(56, 189, 248, 0);
+  }
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -14px;
+  height: 14px;
+  width: 8px;
+  animation: confetti-fall 1.6s linear forwards;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .anim-rise {
+    animation: rise 0.35s ease-out both;
+  }
+
+  .anim-pop {
+    animation: pop-in 0.3s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  }
+
+  .anim-slam {
+    animation: slam 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  }
+
+  .anim-shake {
+    animation: shake 0.5s ease-in-out both;
+  }
+
+  .anim-pulse {
+    animation: pulse-soft 1.6s ease-in-out infinite;
+  }
+
+  /* Número que salta ao mudar de valor. */
+  .anim-bump {
+    animation: bump 0.5s cubic-bezier(0.2, 1.4, 0.4, 1);
+  }
+
+  /* Linha do placar com entrada escalonada (use --i para o índice). */
+  .anim-row {
+    animation: row-in 0.4s ease-out both;
+    animation-delay: calc(var(--i, 0) * 55ms);
+  }
+
+  /* Alternativa do desafio em cascata (use --i para o índice). */
+  .anim-opt {
+    animation: opt-in 0.32s ease-out both;
+    animation-delay: calc(var(--i, 0) * 60ms);
+  }
+
+  /* Destaque pulsante na linha do próprio jogador / líder. */
+  .anim-glow {
+    animation: glow 1.8s ease-in-out infinite;
+  }
+
+  /* Brilho correndo na barra de progresso. */
+  .anim-shimmer {
+    animation: shimmer 1.8s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti-piece {
+    display: none;
+  }
+}
