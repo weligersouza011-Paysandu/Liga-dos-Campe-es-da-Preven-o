@@ -1,14 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Music2, Volume2, VolumeX } from 'lucide-react';
+import { Music2, Volume2, VolumeX, X } from 'lucide-react';
+
+import { clearTrack, loadTrack, saveTrack } from '../services/trackStore.js';
 
 /**
  * Música de abertura. Toca `public/musica.mp3` se existir; senão, um tema
  * orquestral próprio gerado no navegador. Os navegadores só liberam áudio
  * depois de um toque, então ela começa no primeiro toque na tela.
  *
- * No ADM / TV dá para escolher um MP3 do próprio computador: ele toca direto
- * do disco, sem ser enviado ao servidor. Nos celulares o som começa desligado.
+ * No canto de qualquer tela dá para escolher um áudio do próprio aparelho: ele
+ * toca direto dali, sem ser enviado ao servidor, e fica lembrado no navegador.
+ * Nos celulares o som começa desligado.
  */
 const STORAGE_ADM = 'liga.mute';
 const STORAGE_PLAYER = 'liga.mute.player';
@@ -74,10 +77,20 @@ export default function Music() {
   const [admMuted, setAdmMuted] = useState(() => localStorage.getItem(STORAGE_ADM) === '1');
   const [playerMuted, setPlayerMuted] = useState(() => localStorage.getItem(STORAGE_PLAYER) !== '0');
   const muted = isAdm ? admMuted : playerMuted;
-  const [track, setTrack] = useState(null); // { url, name } escolhido no ADM / TV
-  const src = (isAdm && track?.url) || '/musica.mp3';
+  const [track, setTrack] = useState(null); // { url, name } escolhido neste aparelho
+  const src = track?.url || '/musica.mp3';
   const [unlocked, setUnlocked] = useState(false);
   const stopRef = useRef(null);
+
+  // Recupera a música escolhida numa visita anterior.
+  useEffect(() => {
+    loadTrack().then(
+      (saved) => {
+        if (saved) setTrack((current) => current ?? { url: URL.createObjectURL(saved.blob), name: saved.name });
+      },
+      () => {}
+    );
+  }, []);
 
   useEffect(() => {
     const unlock = () => setUnlocked(true);
@@ -128,18 +141,39 @@ export default function Music() {
     if (!file) return;
     if (track) URL.revokeObjectURL(track.url);
     setTrack({ url: URL.createObjectURL(file), name: file.name });
+    saveTrack(file).catch(() => {}); // sem espaço ou sem permissão: vale só nesta visita
+    event.target.value = ''; // permite escolher o mesmo arquivo de novo
     setMuted(false);
     setUnlocked(true);
   };
 
+  const remove = () => {
+    clearTrack().catch(() => {});
+    URL.revokeObjectURL(track.url);
+    setTrack(null);
+  };
+
   return (
     <div className="fixed bottom-4 right-4 z-[60] flex items-center gap-2">
-      {isAdm && (
-        <label className="flex h-12 cursor-pointer items-center gap-2 rounded-full border border-white/40 bg-night-700 px-4 text-sm font-bold text-white shadow-xl focus-within:ring-2 focus-within:ring-electric-light">
-          <Music2 className="h-5 w-5 shrink-0" />
-          <span className="max-w-[12rem] truncate">{track ? track.name : 'Escolher música'}</span>
-          <input type="file" accept="audio/*" onChange={choose} className="sr-only" />
-        </label>
+      <label
+        title="Escolher música"
+        className="flex h-12 min-w-[3rem] cursor-pointer items-center justify-center gap-2 rounded-full border border-white/40 bg-night-700 text-sm font-bold text-white shadow-xl focus-within:ring-2 focus-within:ring-electric-light sm:px-4"
+      >
+        <Music2 className="h-5 w-5 shrink-0" />
+        {/* No celular fica só o ícone, para não cobrir a tela. */}
+        <span className="hidden max-w-[12rem] truncate sm:inline">{track ? track.name : 'Escolher música'}</span>
+        <input type="file" accept="audio/*" onChange={choose} aria-label="Escolher música" className="sr-only" />
+      </label>
+      {track && (
+        <button
+          type="button"
+          onClick={remove}
+          aria-label="Remover música"
+          title="Remover música"
+          className="flex h-12 w-12 items-center justify-center rounded-full border border-white/40 bg-night-700 text-white shadow-xl"
+        >
+          <X className="h-5 w-5" />
+        </button>
       )}
       <button
         type="button"
