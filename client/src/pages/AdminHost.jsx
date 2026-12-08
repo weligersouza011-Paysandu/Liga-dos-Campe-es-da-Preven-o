@@ -215,7 +215,7 @@ export default function AdminHost() {
     return (
       <main className="mx-auto flex min-h-full w-full max-w-md items-center justify-center p-5">
         <form onSubmit={handleLogin} className="card flex w-full flex-col gap-4">
-          <LeagueHeader size="sm" />
+          <LeagueHeader size="sm" shine />
           <BallDuo />
           <AccessSwitch active="adm" />
           <div className="flex items-center gap-2 border-t border-night-600 pt-4 text-gold">
@@ -249,7 +249,7 @@ export default function AdminHost() {
             <p className="rounded-xl border border-danger/40 bg-danger/10 px-3 py-2 text-sm text-danger">{error}</p>
           )}
 
-          <button type="submit" className="btn-primary w-full" disabled={loading}>
+          <button type="submit" className="btn-primary btn-shine w-full" disabled={loading}>
             {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : <ShieldCheck className="h-5 w-5" />}
             {loading ? 'Entrando...' : 'Acessar Mesa de Controle'}
           </button>

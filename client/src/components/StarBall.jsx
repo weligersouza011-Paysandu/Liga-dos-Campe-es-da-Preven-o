@@ -1,5 +1,5 @@
 /** Bola de estrelas própria da Liga da Prevenção (desenho original). */
-const star = (cx, cy, r, rot = 0) =>
+export const star = (cx, cy, r, rot = 0) =>
   Array.from({ length: 10 }, (_, i) => {
     const a = ((i * 36 + rot - 90) * Math.PI) / 180;
     const d = i % 2 ? r * 0.42 : r;

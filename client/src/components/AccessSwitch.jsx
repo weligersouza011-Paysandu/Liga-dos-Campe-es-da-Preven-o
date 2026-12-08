@@ -15,7 +15,7 @@ export default function AccessSwitch({ active }) {
     </Link>
   );
   return (
-    <nav className="flex gap-1 rounded-full bg-black/25 p-1">
+    <nav className="anim-intro flex gap-1 rounded-full bg-black/25 p-1" style={{ '--d': '600ms' }}>
       {item('player', '/', Smartphone, 'Jogador')}
       {item('adm', '/admin', Tv, 'ADM / TV')}
     </nav>

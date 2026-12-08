@@ -455,6 +455,7 @@ export default function PlayerMobile() {
       <SpinOverlay />
       <LeagueHeader
         size="sm"
+        shine={step === 'access'}
         right={
           <span className="inline-flex items-center gap-1 text-xs font-medium">
             {connState === 'online' ? (

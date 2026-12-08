@@ -35,7 +35,7 @@ export default function PlayerAccess({ onEnter }) {
   }
 
   return (
-    <form onSubmit={submit} className="card anim-rise flex flex-col gap-3">
+    <form onSubmit={submit} className="card anim-intro flex flex-col gap-3" style={{ '--d': '750ms' }}>
       <h2 className="display text-center text-2xl font-bold text-white">
         {creating ? 'Criar minha conta' : 'Entrar no quiz'}
       </h2>
@@ -84,7 +84,7 @@ export default function PlayerAccess({ onEnter }) {
 
       {error && <p className="rounded-xl border border-danger/40 bg-danger/10 px-3 py-2 text-sm text-danger">{error}</p>}
 
-      <button type="submit" className="btn-primary w-full text-lg" disabled={busy}>
+      <button type="submit" className="btn-primary btn-shine w-full text-lg" disabled={busy}>
         {busy ? <Loader2 className="h-5 w-5 animate-spin" /> : creating ? <UserPlus className="h-5 w-5" /> : <LogIn className="h-5 w-5" />}
         {creating ? 'Criar e jogar' : 'Entrar'}
       </button>
