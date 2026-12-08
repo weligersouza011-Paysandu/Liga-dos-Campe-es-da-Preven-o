@@ -15,6 +15,7 @@
  *   state:request {}                              -> pede o estado atual do jogo
  *   admin:set-phase { token, phase, message }     -> troca a fase (ADM)
  *   admin:set-activity { token, activityId }      -> define o desafio ativo (ADM)
+ *   admin:set-tournament { token, size }          -> torneio de 10/20/30 ou todas (ADM)
  *   ping:latency <clientTime>                     -> medição de latência
  *
  * Eventos emitidos (servidor -> cliente):
@@ -26,7 +27,13 @@
  *   standings:updated (todos) -> ranking, pódio, destaques e Torcida Campeã (Fase 6)
  */
 import { query } from '../config/db.js';
-import { getGameState, setGamePhase, setActiveActivity, setFinalists } from '../database/gameState.js';
+import {
+  getGameState,
+  setGamePhase,
+  setActiveActivity,
+  setFinalists,
+  setTournamentSize,
+} from '../database/gameState.js';
 import { getTeamsSnapshot } from '../routes/teams.js';
 import { verifyToken } from '../routes/auth.js';
 import {
@@ -434,6 +441,16 @@ export function registerGameSocket(io) {
       spinning = true;
 
       try {
+        const { tournamentSize } = await getGameState();
+        if (tournamentSize) {
+          const { rows } = await query('SELECT COUNT(*)::int AS total FROM activities WHERE jogada AND NOT eh_final');
+          if (rows[0].total >= tournamentSize) {
+            spinning = false;
+            socket.emit('admin:error', { error: `O torneio de ${tournamentSize} perguntas terminou.` });
+            return;
+          }
+        }
+
         const draw = await drawActivity();
         if (!draw) {
           spinning = false;
@@ -463,6 +480,20 @@ export function registerGameSocket(io) {
       } catch (err) {
         spinning = false;
         socket.emit('admin:error', { error: err.message || 'Não foi possível girar a roleta.' });
+      }
+    });
+
+    // --- Torneio (ADM): quantas perguntas a partida terá -------------------
+    socket.on('admin:set-tournament', async (payload = {}) => {
+      if (!verifyToken(payload.token)) {
+        socket.emit('admin:error', { error: 'Sessão expirada. Faça login novamente.' });
+        return;
+      }
+
+      try {
+        io.emit('game:state', await setTournamentSize(payload.size ?? null));
+      } catch (err) {
+        socket.emit('admin:error', { error: err.message || 'Não foi possível definir o torneio.' });
       }
     });
 

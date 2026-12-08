@@ -240,6 +240,9 @@ CREATE INDEX IF NOT EXISTS idx_activities_type_points ON activities (activity_ty
 ALTER TABLE activities ADD COLUMN IF NOT EXISTS tema   VARCHAR(20);
 ALTER TABLE activities ADD COLUMN IF NOT EXISTS jogada BOOLEAN NOT NULL DEFAULT FALSE;
 
+-- Torneio: quantas perguntas a partida terá (NULL = todas).
+ALTER TABLE game_state ADD COLUMN IF NOT EXISTS tournament_size INTEGER;
+
 -- Cartas do Desafio (carta bomba) e empresa do participante.
 ALTER TABLE participants ADD COLUMN IF NOT EXISTS empresa VARCHAR(60);
 CREATE TABLE IF NOT EXISTS cartas (

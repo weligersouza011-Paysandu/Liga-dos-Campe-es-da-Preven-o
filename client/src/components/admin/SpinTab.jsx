@@ -26,6 +26,13 @@ export default function SpinTab({ gameState, standings, activities, totalOnline,
   const remaining = activities.filter((a) => !a.jogada && !a.ehFinal).length;
   const answered = stats?.activityId === activeId ? stats.total : 0;
 
+  // Torneio: tamanho escolhido (null = todas) e quantas já saíram na roleta.
+  const size = gameState?.tournamentSize ?? null;
+  const played = activities.filter((a) => a.jogada && !a.ehFinal).length;
+  const tournamentOver = Boolean(size) && played >= size;
+  const current = activities.find((a) => a.id === activeId);
+  const showCount = Boolean(size && current?.jogada && !current.ehFinal);
+
   const activity = round?.activity?.id === activeId ? round.activity : null;
   const reveal = !inRound && round?.reveal?.activityId === activeId ? round.reveal : null;
   const showQuestion = activity && (inRound || phase === 'VAR_REVIEW');
@@ -74,13 +81,60 @@ export default function SpinTab({ gameState, standings, activities, totalOnline,
     }
   }
 
+  const setPhase = (value) => socket.emit('admin:set-phase', { token: getToken(), phase: value });
+
+  function startFinal() {
+    const finalistIds = standings.tie.tiedParticipants.map((p) => p.id);
+    socket.emit('admin:set-finalists', { token: getToken(), finalistIds });
+    setPhase('FINAL_TIEBREAKER');
+  }
+
   const spinButton = (
     <div className="flex flex-col items-center gap-2">
-      <button type="button" onClick={spin} disabled={spinning || remaining === 0} className="btn-gold !px-12 !py-5 text-2xl">
-        {spinning ? <Loader2 className="h-7 w-7 animate-spin" /> : <RefreshCw className="h-7 w-7" />}
-        Sortear pergunta
-      </button>
-      <p className="text-sm text-silver/70">{remaining} pergunta(s) na roleta</p>
+      <div className="flex flex-wrap items-center justify-center gap-2">
+        <span className="text-sm text-silver/70">Torneio de perguntas:</span>
+        {[10, 20, 30, null].map((value) => (
+          <button
+            key={value ?? 'todas'}
+            type="button"
+            onClick={() => socket.emit('admin:set-tournament', { token: getToken(), size: value })}
+            disabled={spinning}
+            aria-pressed={size === value}
+            className={`btn-ghost !px-4 !py-2 text-sm ${size === value ? '!border-gold !text-gold' : ''}`}
+          >
+            {value ?? 'Todas'}
+          </button>
+        ))}
+      </div>
+
+      {tournamentOver ? (
+        <>
+          <p className="display text-center text-3xl font-bold text-gold">Fim do torneio de {size} perguntas!</p>
+          <div className="flex flex-wrap justify-center gap-3">
+            {standings?.tie?.hasTie && (
+              <button type="button" onClick={startFinal} className="btn-gold">
+                Desempatar na Final
+              </button>
+            )}
+            <button type="button" onClick={() => setPhase('PODIUM')} disabled={phase === 'PODIUM'} className="btn-gold">
+              <Trophy className="h-5 w-5" />
+              {phase === 'PODIUM' ? 'Pódio no ar' : 'Mostrar pódio nos celulares'}
+            </button>
+          </div>
+          <p className="text-sm text-silver/70">Para começar outro torneio, use Reiniciar jogo.</p>
+        </>
+      ) : (
+        <>
+          <button type="button" onClick={spin} disabled={spinning || remaining === 0} className="btn-gold !px-12 !py-5 text-2xl">
+            {spinning ? <Loader2 className="h-7 w-7 animate-spin" /> : <RefreshCw className="h-7 w-7" />}
+            Sortear pergunta
+          </button>
+          <p className="text-sm text-silver/70">
+            {size ? `${played} de ${size} perguntas jogadas` : `${remaining} pergunta(s) na roleta`}
+          </p>
+        </>
+      )}
+
       {confirmRestart ? (
         <div className="flex flex-col items-center gap-2 rounded-3xl border border-danger p-4 text-center">
           <p className="font-bold text-white">Apagar respostas e pontos e começar de novo?</p>
@@ -111,6 +165,11 @@ export default function SpinTab({ gameState, standings, activities, totalOnline,
       <section className="card flex flex-col items-center gap-5 lg:col-span-2">
         {showQuestion ? (
           <>
+            {showCount && (
+              <p className="display text-xl font-bold uppercase tracking-widest text-gold">
+                Pergunta {played} de {size}
+              </p>
+            )}
             <TemaBadge tema={activity.tema} className="text-xl" />
             <h2 className="display text-center text-3xl font-bold text-white">{activity.titulo}</h2>
             <p className="text-center text-2xl text-silver">{activity.enunciado}</p>

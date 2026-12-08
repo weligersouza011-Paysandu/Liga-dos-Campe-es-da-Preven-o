@@ -18,6 +18,10 @@ abre a pergunta sozinha. Depois que todos responderem, clique em **Abrir VAR**
 para mostrar o gabarito e em **Placar** para o ranking por nome. Uma pergunta que
 já saiu não volta até você usar **Resetar Partida**.
 
+**Torneio de perguntas:** na aba **Sorteio & Ranking**, escolha **10**, **20**,
+**30** ou **Todas**. Ao atingir o número, a roleta para e aparecem o botão do
+pódio e, se houver empate, o do desempate. A contagem zera em **Reiniciar jogo**.
+
 O participante entra com **nome + matrícula**; quem não estava cadastrado é
 cadastrado na hora.
 

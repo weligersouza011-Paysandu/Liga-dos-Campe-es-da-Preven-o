@@ -21,7 +21,10 @@ export function isValidPhase(phase) {
 }
 
 const STATE_COLUMNS =
-  'phase, round, active_activity_id, is_paused, message, updated_at, finalist_ids';
+  'phase, round, active_activity_id, is_paused, message, updated_at, finalist_ids, tournament_size';
+
+/** Tamanhos de torneio oferecidos na mesa (null = todas as perguntas). */
+export const TOURNAMENT_SIZES = [10, 20, 30];
 
 function mapGameState(row) {
   if (!row) {
@@ -33,6 +36,7 @@ function mapGameState(row) {
       message: null,
       updatedAt: null,
       finalistIds: [],
+      tournamentSize: null,
     };
   }
   return {
@@ -43,6 +47,7 @@ function mapGameState(row) {
     message: row.message,
     updatedAt: row.updated_at,
     finalistIds: Array.isArray(row.finalist_ids) ? row.finalist_ids : [],
+    tournamentSize: row.tournament_size ?? null,
   };
 }
 
@@ -97,6 +102,30 @@ export async function setActiveActivity(activityId) {
       WHERE id = 1
       RETURNING ${STATE_COLUMNS}`,
     [id]
+  );
+
+  return mapGameState(rows[0]);
+}
+
+/**
+ * Define o tamanho do torneio.
+ * @param {number|null} size um dos TOURNAMENT_SIZES, ou null para jogar todas
+ */
+export async function setTournamentSize(size) {
+  const value = size == null ? null : Number(size);
+  if (value != null && !TOURNAMENT_SIZES.includes(value)) {
+    const err = new Error(`Torneio inválido: ${size}`);
+    err.statusCode = 400;
+    throw err;
+  }
+
+  const { rows } = await query(
+    `UPDATE game_state
+        SET tournament_size = $1,
+            updated_at = NOW()
+      WHERE id = 1
+      RETURNING ${STATE_COLUMNS}`,
+    [value]
   );
 
   return mapGameState(rows[0]);
