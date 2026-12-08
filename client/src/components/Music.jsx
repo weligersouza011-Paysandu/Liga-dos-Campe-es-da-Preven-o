@@ -1,12 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
-import { Volume2, VolumeX } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
+import { Music2, Volume2, VolumeX } from 'lucide-react';
 
 /**
  * Música de abertura. Toca `public/musica.mp3` se existir; senão, um tema
  * orquestral próprio gerado no navegador. Os navegadores só liberam áudio
  * depois de um toque, então ela começa no primeiro toque na tela.
+ *
+ * No ADM / TV dá para escolher um MP3 do próprio computador: ele toca direto
+ * do disco, sem ser enviado ao servidor. Nos celulares o som começa desligado.
  */
-const STORAGE = 'liga.mute';
+const STORAGE_ADM = 'liga.mute';
+const STORAGE_PLAYER = 'liga.mute.player';
 const BAR = 2.4; // segundos por acorde
 
 // Progressão em Ré maior (composição própria): acorde + melodia (Hz).
@@ -65,7 +70,12 @@ function startSynth() {
 }
 
 export default function Music() {
-  const [muted, setMuted] = useState(() => localStorage.getItem(STORAGE) === '1');
+  const isAdm = useLocation().pathname === '/admin';
+  const [admMuted, setAdmMuted] = useState(() => localStorage.getItem(STORAGE_ADM) === '1');
+  const [playerMuted, setPlayerMuted] = useState(() => localStorage.getItem(STORAGE_PLAYER) !== '0');
+  const muted = isAdm ? admMuted : playerMuted;
+  const [track, setTrack] = useState(null); // { url, name } escolhido no ADM / TV
+  const src = (isAdm && track?.url) || '/musica.mp3';
   const [unlocked, setUnlocked] = useState(false);
   const stopRef = useRef(null);
 
@@ -82,7 +92,7 @@ export default function Music() {
   useEffect(() => {
     if (!unlocked || muted) return undefined;
     let cancelled = false;
-    const file = new Audio('/musica.mp3');
+    const file = new Audio(src);
     file.loop = true;
     file.volume = 0.5;
     file.play().then(
@@ -106,23 +116,39 @@ export default function Music() {
       stopRef.current?.();
       stopRef.current = null;
     };
-  }, [unlocked, muted]);
+  }, [unlocked, muted, src]);
 
-  const toggle = () => {
-    setMuted((prev) => {
-      localStorage.setItem(STORAGE, prev ? '0' : '1');
-      return !prev;
-    });
+  const setMuted = (value) => {
+    localStorage.setItem(isAdm ? STORAGE_ADM : STORAGE_PLAYER, value ? '1' : '0');
+    (isAdm ? setAdmMuted : setPlayerMuted)(value);
+  };
+
+  const choose = (event) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    if (track) URL.revokeObjectURL(track.url);
+    setTrack({ url: URL.createObjectURL(file), name: file.name });
+    setMuted(false);
+    setUnlocked(true);
   };
 
   return (
-    <button
-      type="button"
-      onClick={toggle}
-      aria-label={muted ? 'Ligar música' : 'Desligar música'}
-      className="fixed bottom-4 right-4 z-[60] flex h-12 w-12 items-center justify-center rounded-full border border-white/40 bg-night-700 text-white shadow-xl"
-    >
-      {muted ? <VolumeX className="h-6 w-6" /> : <Volume2 className="h-6 w-6" />}
-    </button>
+    <div className="fixed bottom-4 right-4 z-[60] flex items-center gap-2">
+      {isAdm && (
+        <label className="flex h-12 cursor-pointer items-center gap-2 rounded-full border border-white/40 bg-night-700 px-4 text-sm font-bold text-white shadow-xl focus-within:ring-2 focus-within:ring-electric-light">
+          <Music2 className="h-5 w-5 shrink-0" />
+          <span className="max-w-[12rem] truncate">{track ? track.name : 'Escolher música'}</span>
+          <input type="file" accept="audio/*" onChange={choose} className="sr-only" />
+        </label>
+      )}
+      <button
+        type="button"
+        onClick={() => setMuted(!muted)}
+        aria-label={muted ? 'Ligar música' : 'Desligar música'}
+        className="flex h-12 w-12 items-center justify-center rounded-full border border-white/40 bg-night-700 text-white shadow-xl"
+      >
+        {muted ? <VolumeX className="h-6 w-6" /> : <Volume2 className="h-6 w-6" />}
+      </button>
+    </div>
   );
 }
