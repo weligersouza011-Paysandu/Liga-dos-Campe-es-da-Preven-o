@@ -287,6 +287,16 @@ async function upsert(item, ordem) {
 }
 
 async function main() {
+  // No deploy (`--if-empty`) só carrega em banco sem perguntas, para não
+  // sobrescrever o que o ADM editou.
+  if (process.argv.includes('--if-empty')) {
+    const { rows } = await query("SELECT 1 FROM activities WHERE opcoes <> '[]'::jsonb LIMIT 1");
+    if (rows.length) {
+      console.log('[Seed] Banco já tem perguntas; nada a fazer.');
+      return;
+    }
+  }
+
   console.log('[Seed] Validando conteúdo...');
   CONTENT.forEach(validate);
 

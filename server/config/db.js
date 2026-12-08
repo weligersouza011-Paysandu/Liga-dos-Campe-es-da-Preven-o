@@ -1,7 +1,7 @@
 /**
  * Pool de conexões PostgreSQL (node-postgres).
  *
- * Em produção (Render) a variável DATABASE_URL é injetada automaticamente
+ * Em produção a variável DATABASE_URL traz a connection string do Neon,
  * e a conexão exige SSL. Em desenvolvimento local, caso DATABASE_URL não
  * esteja definida, usamos as variáveis PG* separadas.
  */
@@ -18,7 +18,7 @@ const hasConnectionString = Boolean(process.env.DATABASE_URL);
 const poolConfig = hasConnectionString
   ? {
       connectionString: process.env.DATABASE_URL,
-      // O PostgreSQL do Render usa certificado interno; aceitamos sem validar a CA.
+      // Um `sslmode` na própria connection string (caso do Neon) prevalece sobre isto.
       ssl: isProduction ? { rejectUnauthorized: false } : false,
     }
   : {
@@ -34,7 +34,7 @@ const poolConfig = hasConnectionString
  *
  * No dia do evento (~100 respostas em rajada) cada envio abre uma transação
  * curta (`SELECT ... FOR UPDATE` + INSERT + UPDATE). Um teto modesto age como
- * backpressure e evita estourar o limite de conexões do PostgreSQL do Render.
+ * backpressure e evita estourar o limite de conexões do PostgreSQL.
  * Ajustável por `DB_POOL_MAX` sem mexer no código.
  */
 const POOL_MAX = Math.max(2, Number(process.env.DB_POOL_MAX) || 20);

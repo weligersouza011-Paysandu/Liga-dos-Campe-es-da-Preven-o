@@ -1,16 +1,8 @@
 # ==========================================================================
 # Render Blueprint - Liga dos Campeões da Prevenção (Fase 1)
 # Arquitetura: 1 Web Service (Node serve API + Socket.IO + React buildado)
-#              + 1 PostgreSQL gerenciado
+#              + PostgreSQL no Neon (fora deste Blueprint)
 # ==========================================================================
-
-databases:
-  - name: liga-prevencao-db
-    databaseName: liga_prevencao
-    user: liga_admin
-    plan: free
-    region: oregon
-    postgresMajorVersion: "16"
 
 services:
   - type: web
@@ -22,18 +14,17 @@ services:
     rootDir: .
     autoDeploy: true
     buildCommand: npm install && npm run build
-    startCommand: npm start
+    # Cria o schema e, se o banco estiver sem perguntas, carrega o conteúdo.
+    startCommand: npm run db:init && npm run db:seed -- --if-empty && npm start
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
         value: production
       - key: NODE_VERSION
-        value: "20"
-      # Conexão do banco injetada automaticamente pelo Render
+        value: "24"
+      # Connection string do Neon: informe no dashboard (sync: false)
       - key: DATABASE_URL
-        fromDatabase:
-          name: liga-prevencao-db
-          property: connectionString
+        sync: false
       # Segredo para assinatura dos tokens do ADM (gerado pelo Render)
       - key: AUTH_SECRET
         generateValue: true

@@ -5,7 +5,7 @@ Guia operacional para **deploy no Render**, **teste de carga (100 usuários)** e
 Puzzles de RAC — ~100 participantes simultâneos.
 
 Arquitetura: **1 Web Service** (Node serve API + Socket.IO + React buildado de
-`client/dist`) **+ 1 PostgreSQL gerenciado**. Ver `render.yaml`.
+`client/dist`) **+ 1 PostgreSQL no Neon**. Ver `render.yaml`.
 
 ---
 
@@ -13,12 +13,12 @@ Arquitetura: **1 Web Service** (Node serve API + Socket.IO + React buildado de
 
 | Variável | Obrigatória | Origem | Observação |
 | --- | --- | --- | --- |
-| `DATABASE_URL` | ✅ | Render (auto) | Injetada pelo banco `liga-prevencao-db` (`fromDatabase`). SSL interno automático. |
+| `DATABASE_URL` | ✅ | Manual (`sync: false`) | Connection string do Neon, com `sslmode=require`. |
 | `AUTH_SECRET` | ✅ | Render (auto) | Assina os tokens do ADM (HMAC-SHA256). `generateValue: true`. **Não trocar depois de logado** (invalida sessões). |
 | `ADMIN_USERNAME` | ✅ | Manual (`sync: false`) | Usuário da mesa de controle. |
 | `ADMIN_PASSWORD` | ✅ | Manual (`sync: false`) | Senha da mesa de controle. |
 | `NODE_ENV` | ✅ | `production` | Habilita SSL do banco e build otimizado. |
-| `NODE_VERSION` | recomendado | `20` | Mesma versão do `engines` do `package.json`. |
+| `NODE_VERSION` | recomendado | `24` | Versão LTS; o `package.json` exige 20 ou mais. |
 | `PORT` | opcional | Render (auto) | O Render injeta; o `server/index.js` usa `process.env.PORT`. |
 | `CORS_ORIGIN` | opcional | Manual | Só se servir o front em domínio separado. No Web Service único, deixe vazio (mesma origem). |
 | `DB_POOL_MAX` | opcional | Manual | Máx. de conexões do pool PG (default `20`). Ajuste backpressure sob carga. |
@@ -43,18 +43,19 @@ DB_POOL_MAX=20
 
 1. **Suba o projeto para o GitHub** (branch `main`). O `render.yaml` na raiz é o
    Blueprint (Infrastructure as Code).
-2. **Render Dashboard → New → Blueprint** e aponte para o repositório.
-   O Render cria automaticamente:
-   - `liga-prevencao-db` (PostgreSQL 16, plano free, região oregon);
-   - `liga-campeoes-prevencao` (Web Service Node, plano free, oregon).
-3. **Defina as credenciais do ADM** quando o Render pedir (`sync: false`):
-   `ADMIN_USERNAME` e `ADMIN_PASSWORD`. As demais variáveis são geradas/injetadas.
+2. **Crie o banco no Neon** (<https://console.neon.tech>), de preferência na região
+   AWS US West (Oregon), a mesma do Render. Copie a *connection string*.
+   Depois, em **Render Dashboard → New → Blueprint**, aponte para o repositório;
+   o Render cria o Web Service `liga-campeoes-prevencao` (Node, free, oregon).
+3. **Preencha as variáveis** que o Render pedir (`sync: false`): `DATABASE_URL`
+   (a do Neon), `ADMIN_USERNAME` e `ADMIN_PASSWORD`. As demais são geradas.
 4. **Aguarde o primeiro build.** O `buildCommand` é `npm install && npm run build`:
    - `npm install` instala o backend e, via `postinstall`, o frontend (`client/`);
    - `npm run build` gera `client/dist`.
 5. **Banco**: o schema é aplicado no boot pelo `initDb()` (idempotente —
    `ALTER TABLE ... IF NOT EXISTS`), incluindo o seed do ADM (a partir de
-   `ADMIN_USERNAME`/`ADMIN_PASSWORD`) e os clubes do Time do Coração.
+   `ADMIN_USERNAME`/`ADMIN_PASSWORD`) e os clubes do Time do Coração. Se o banco
+   não tiver perguntas, o `startCommand` também carrega o conteúdo do evento.
 6. **Health check**: o Render valida `GET /api/health` (faz `pingDb()`). Se ficar
    `unhealthy`, confira `DATABASE_URL` e os logs do serviço.
 7. **Validação pós-deploy**:
