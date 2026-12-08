@@ -347,6 +347,7 @@ export default function AdminHost() {
           activities={activities}
           totalOnline={totalOnline}
           onReloadActivities={reloadActivities}
+          onAfterReset={handleAfterReset}
         />
       )}
 

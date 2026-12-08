@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Bomb, Loader2, Maximize, RefreshCw, Trophy } from 'lucide-react';
+import { Bomb, Loader2, Maximize, RefreshCw, RotateCcw, Trophy } from 'lucide-react';
 
 import Wheel, { SpinOverlay, TemaBadge } from '../Wheel.jsx';
 import PuzzleSolution from '../puzzles/PuzzleSolution.jsx';
@@ -9,8 +9,11 @@ import api, { getToken } from '../../services/api.js';
 import socket from '../../services/socket.js';
 
 /** Tela do apresentador (computador ou TV): sortear, mostrar a pergunta e o ranking. */
-export default function SpinTab({ gameState, standings, activities, totalOnline, onReloadActivities }) {
+export default function SpinTab({ gameState, standings, activities, totalOnline, onReloadActivities, onAfterReset }) {
   const [spinning, setSpinning] = useState(false);
+  const [confirmRestart, setConfirmRestart] = useState(false);
+  const [restarting, setRestarting] = useState(false);
+  const [restartError, setRestartError] = useState('');
   const [stats, setStats] = useState(null);
   const [round, setRound] = useState(null);
   const [bombs, setBombs] = useState([]);
@@ -52,6 +55,23 @@ export default function SpinTab({ gameState, standings, activities, totalOnline,
     setTimeout(() => setSpinning(false), 8000);
   }
 
+  async function restart() {
+    setRestarting(true);
+    setRestartError('');
+    try {
+      await api.resetGame('RESETAR');
+      setStats(null);
+      setRound(null);
+      loadBombs();
+      await onAfterReset();
+      setConfirmRestart(false);
+    } catch (err) {
+      setRestartError(err.message);
+    } finally {
+      setRestarting(false);
+    }
+  }
+
   const spinButton = (
     <div className="flex flex-col items-center gap-2">
       <button type="button" onClick={spin} disabled={spinning || remaining === 0} className="btn-gold !px-12 !py-5 text-2xl">
@@ -59,6 +79,26 @@ export default function SpinTab({ gameState, standings, activities, totalOnline,
         Sortear pergunta
       </button>
       <p className="text-sm text-silver/70">{remaining} pergunta(s) na roleta</p>
+      {confirmRestart ? (
+        <div className="flex flex-col items-center gap-2 rounded-3xl border border-danger p-4 text-center">
+          <p className="font-bold text-white">Apagar respostas e pontos e começar de novo?</p>
+          <p className="text-xs text-silver/70">Os cadastros e as perguntas são mantidos.</p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <button type="button" onClick={restart} disabled={restarting} className="btn-ghost !border-danger !px-4 !py-2 text-sm">
+              {restarting ? <Loader2 className="h-4 w-4 animate-spin" /> : <RotateCcw className="h-4 w-4" />}
+              Sim, reiniciar
+            </button>
+            <button type="button" onClick={() => setConfirmRestart(false)} disabled={restarting} className="btn-ghost !px-4 !py-2 text-sm">
+              Cancelar
+            </button>
+          </div>
+          {restartError && <p className="text-sm text-danger">{restartError}</p>}
+        </div>
+      ) : (
+        <button type="button" onClick={() => setConfirmRestart(true)} disabled={spinning} className="btn-ghost !px-4 !py-2 text-sm">
+          <RotateCcw className="h-4 w-4" /> Reiniciar jogo
+        </button>
+      )}
     </div>
   );
 
