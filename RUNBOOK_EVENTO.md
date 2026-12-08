@@ -16,7 +16,7 @@ Arquitetura: **1 Web Service** (Node serve API + Socket.IO + React buildado de
 | `DATABASE_URL` | ✅ | Manual (`sync: false`) | Connection string do Neon, com `sslmode=require`. |
 | `AUTH_SECRET` | ✅ | Render (auto) | Assina os tokens do ADM (HMAC-SHA256). `generateValue: true`. **Não trocar depois de logado** (invalida sessões). |
 | `ADMIN_OPEN` | — | `render.yaml` (`false`) | `true` abre a mesa **sem login**. |
-| `ADMIN_USERNAME` | ✅ | `render.yaml` (`admin`) | Usuário da mesa de controle. |
+| `ADMIN_USERNAME` | ✅ | Manual (`sync: false`) | Usuário da mesa de controle (`admin` se vazio). |
 | `ADMIN_PASSWORD` | ✅ | Manual (`sync: false`) | Senha da mesa de controle. |
 | `NODE_ENV` | ✅ | `production` | Habilita SSL do banco e build otimizado. |
 | `NODE_VERSION` | recomendado | `24` | Versão LTS; o `package.json` exige 20 ou mais. |
@@ -48,9 +48,9 @@ DB_POOL_MAX=20
    (Ohio), a mesma do `render.yaml`. Copie a *connection string*.
    Depois, em **Render Dashboard → New → Blueprint**, aponte para o repositório;
    o Render cria o Web Service `liga-campeoes-prevencao` (Node, free, ohio).
-3. **Preencha as variáveis** que o Render pedir: `DATABASE_URL` (a do Neon) e
-   `ADMIN_PASSWORD`. O usuário da mesa é `admin`. Se o serviço já existia, o
-   Render não pergunta de novo: adicione `ADMIN_PASSWORD` na aba *Environment*.
+3. **Preencha as variáveis** que o Render pedir: `DATABASE_URL` (a do Neon),
+   `ADMIN_USERNAME` e `ADMIN_PASSWORD`. Se o serviço já existia, o Render não
+   pergunta de novo: confira ou adicione as duas na aba *Environment*.
 4. **Aguarde o primeiro build.** O `buildCommand` é `npm install && npm run build`:
    - `npm install` instala o backend e, via `postinstall`, o frontend (`client/`);
    - `npm run build` gera `client/dist`.

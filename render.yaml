@@ -31,8 +31,8 @@ services:
       # Mesa do ADM com login. ADMIN_OPEN "true" abriria sem senha.
       - key: ADMIN_OPEN
         value: "false"
+      # Usuário e senha do ADM: informe no dashboard (sync: false)
       - key: ADMIN_USERNAME
-        value: admin
-      # Senha do ADM: informe no dashboard (sync: false)
+        sync: false
       - key: ADMIN_PASSWORD
         sync: false
