@@ -14,8 +14,8 @@ services:
     rootDir: .
     autoDeploy: true
     buildCommand: npm install && npm run build
-    # Cria o schema e, se o banco estiver sem perguntas, carrega o conteúdo.
-    startCommand: npm run db:init && npm run db:seed -- --if-empty && npm start
+    # Cria o schema e carrega só as perguntas que ainda nunca foram carregadas.
+    startCommand: npm run db:init && npm run db:seed -- --only-new && npm start
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV

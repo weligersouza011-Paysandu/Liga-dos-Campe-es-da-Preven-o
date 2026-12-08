@@ -56,8 +56,8 @@ DB_POOL_MAX=20
    - `npm run build` gera `client/dist`.
 5. **Banco**: o schema é aplicado no boot pelo `initDb()` (idempotente —
    `ALTER TABLE ... IF NOT EXISTS`), incluindo o seed do ADM (a partir de
-   `ADMIN_USERNAME`/`ADMIN_PASSWORD`) e os clubes do Time do Coração. Se o banco
-   não tiver perguntas, o `startCommand` também carrega o conteúdo do evento.
+   `ADMIN_USERNAME`/`ADMIN_PASSWORD`) e os clubes do Time do Coração. O
+   `startCommand` também carrega as perguntas que ainda nunca foram carregadas.
 6. **Health check**: o Render valida `GET /api/health` (faz `pingDb()`). Se ficar
    `unhealthy`, confira `DATABASE_URL` e os logs do serviço.
 7. **Validação pós-deploy**:

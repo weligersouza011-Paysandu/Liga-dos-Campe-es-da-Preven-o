@@ -17,6 +17,7 @@ import dotenv from 'dotenv';
 import { Server as SocketServer } from 'socket.io';
 
 import { initDb } from './database/initDb.js';
+import { seedContent } from '../scripts/seed-content.js';
 import healthRouter from './routes/health.js';
 import authRouter from './routes/auth.js';
 import adminRouter from './routes/admin.js';
@@ -92,6 +93,9 @@ async function bootstrap() {
     await initDb();
     // Garante os clubes do Time do Coração (seed automático se a tabela estiver vazia).
     await ensureTeamsSeeded();
+    // Na nuvem (DATABASE_URL) carrega as perguntas que faltam, mesmo que o
+    // comando de start do serviço não rode o seed.
+    if (process.env.DATABASE_URL) await seedContent({ onlyNew: true });
   } catch (err) {
     console.error('[Server] Falha ao inicializar o banco:', err.message);
   }

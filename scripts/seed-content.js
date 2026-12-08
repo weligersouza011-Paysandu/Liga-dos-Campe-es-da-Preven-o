@@ -1,7 +1,7 @@
 /**
  * Seed de conteúdo do evento — "Liga dos Campeões da Prevenção".
  *
- * Popula a tabela `activities` com as 20 perguntas da roleta + 1 desempate.
+ * Popula a tabela `activities` com as 45 perguntas da roleta + 1 desempate.
  *
  * Uso:  npm run db:seed
  *
@@ -9,6 +9,8 @@
  * na ordem já ajustada pelo ADM). Reexecutar apenas atualiza os textos/gabaritos
  * e nunca duplica desafios.
  */
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
 import pool, { query } from '../server/config/db.js';
 import { normalizePuzzle, validatePuzzleOrThrow } from '../server/services/puzzle.js';
@@ -58,7 +60,7 @@ function puzzleRac(slug, racCodigo, titulo, enunciado, explicacaoVar, config) {
 }
 
 // ===========================================================================
-// CONTEÚDO — 20 perguntas da roleta (14 de múltipla escolha + 6 dinâmicas)
+// CONTEÚDO — 45 perguntas da roleta (37 de múltipla escolha + 8 dinâmicas)
 // + 1 de desempate. Revisar com o SMS antes do evento.
 // ===========================================================================
 const tema = (t, item) => ({ ...item, tema: t });
@@ -181,6 +183,155 @@ const PERGUNTAS = [
     { tipo: 'PAIR_MATCH', pares: [
       par('Carga suspensa', 'Nunca ficar embaixo'), par('Área restrita', 'Só entrar com autorização'),
       par('Análise de risco', 'Conhecer os riscos antes de começar'), par('Veículos', 'Respeitar o plano de trânsito')] })),
+
+  // ---------------------------------------------------------------- RACs 02, 03 e 07 a 11
+  tema('RAC', padrao('quiz-rac-02', 'RAC 02 · Veículos Leves',
+    'Você vai sair com um veículo leve da empresa. Quem precisa usar o cinto de segurança?',
+    'Cinto para todos os ocupantes, em qualquer trajeto. Dirigir exige treinamento e autorização.',
+    ['Somente o motorista', 'Todos os ocupantes, inclusive no banco de trás', 'Apenas quem vai na frente', 'Só quem for pegar rodovia'], 1)),
+  tema('RAC', padrao('quiz-rac-03', 'RAC 03 · Equipamentos Móveis',
+    'Você precisa se aproximar de um equipamento móvel em operação. O que fazer antes?',
+    'Só se aproxime depois do contato com o operador, com o equipamento parado e a aproximação liberada.',
+    ['Passar rápido por trás dele', 'Acenar e continuar andando', 'Contatar o operador e aguardar o equipamento parar e liberar', 'Seguir pelo ponto cego para não atrapalhar'], 2)),
+  tema('RAC', padrao('quiz-rac-07', 'RAC 07 · Proteção de Máquinas',
+    'A proteção de uma correia transportadora atrapalha a limpeza. Qual é a atitude correta?',
+    'A proteção só sai com a máquina parada e bloqueada, e volta antes de religar.',
+    ['Parar, bloquear, testar zero energia e recolocar a proteção ao final', 'Retirar a proteção e limpar com a correia andando', 'Enfiar a mão pela lateral da proteção', 'Retirar a proteção e deixá-la fora para a próxima limpeza'], 0)),
+  tema('RAC', padrao('quiz-rac-08', 'RAC 08 · Estabilidade de Solo',
+    'Você vê trincas e pequenas pedras caindo do talude ao lado do serviço. O que fazer?',
+    'Trincas e queda de material são sinais de instabilidade: saia, isole e comunique.',
+    ['Continuar e olhar de vez em quando', 'Sair da área, isolar e avisar a liderança', 'Jogar água para firmar o solo', 'Terminar rápido antes que piore'], 1)),
+  tema('RAC', padrao('quiz-rac-09', 'RAC 09 · Explosivos',
+    'Soou o aviso de detonação e sua frente de serviço está no isolamento. O que fazer?',
+    'Respeite o isolamento e só retorne depois da liberação oficial da área.',
+    ['Esperar dentro do veículo no mesmo lugar', 'Terminar a tarefa, que falta pouco', 'Ficar perto para filmar a detonação', 'Parar, ir para o local seguro e só voltar após a liberação'], 3)),
+  tema('RAC', padrao('quiz-rac-10', 'RAC 10 · Eletricidade',
+    'Antes de intervir em um painel elétrico, qual é a condição segura?',
+    'Sem o teste de ausência de tensão, o circuito deve ser tratado como energizado.',
+    ['Disjuntor desligado, sem cadeado', 'Desenergizado, bloqueado, identificado e testado sem tensão', 'Apenas usar luva de raspa', 'Pedir ao colega para ninguém encostar'], 1)),
+  tema('RAC', padrao('quiz-rac-11', 'RAC 11 · Metal Líquido',
+    'Perto de metal líquido, qual destas situações é um perigo gravíssimo?',
+    'Água em contato com metal líquido vira vapor de uma vez e pode causar explosão com projeção de metal.',
+    ['Ferramentas ou recipientes úmidos', 'Usar protetor facial', 'Manter a rota de fuga livre', 'Ficar atrás da barreira de proteção'], 0)),
+
+  // ---------------------------------------------------------------- Matriz de treinamento das RACs
+  tema('RAC', padrao('quiz-trein-rac01', 'Treinamento · Altura',
+    'De quanto em quanto tempo é a reciclagem de Trabalhos em Altura (RAC 01)?',
+    'A cada 2 anos e sempre que ocorrerem as situações específicas previstas. Reciclagem de 8h.',
+    ['1 ano', '2 anos', '3 anos', '5 anos'], 1)),
+  tema('RAC', padrao('quiz-trein-rac02', 'Treinamento · Direção Preventiva',
+    'De quanto em quanto tempo o condutor habitual recicla a Direção Preventiva (RAC 02)?',
+    'Condutor habitual: a cada 5 anos (4h teóricas + 4h práticas). Condutor não habitual: curso online todo ano.',
+    ['1 ano', '2 anos', '3 anos', '5 anos'], 3)),
+  tema('RAC', padrao('quiz-trein-rac030405', 'Treinamento · RAC 03, 04 e 05',
+    'Equipamentos Móveis, Bloqueio e Içamento de Carga têm o mesmo prazo de reciclagem. Qual é?',
+    'RAC 03, 04 e 05: reciclagem de 4h a cada 3 anos.',
+    ['3 anos', '1 ano', '5 anos', 'Não precisam reciclar'], 0)),
+  tema('RAC', padrao('quiz-trein-rac06', 'Treinamento · Espaço Confinado',
+    'De quanto em quanto tempo vigias e empregados autorizados reciclam Espaço Confinado (RAC 06)?',
+    'RAC 06 (NR 33): reciclagem de 8h todo ano.',
+    ['5 anos', '3 anos', '2 anos', '1 ano'], 3)),
+  tema('RAC', padrao('quiz-trein-rac09', 'Treinamento · Explosivos',
+    'De quanto em quanto tempo é a reciclagem de Prevenção de Riscos em Explosivos (RAC 09)?',
+    'RAC 09: reciclagem de 4h a cada 5 anos.',
+    ['1 ano', '2 anos', '5 anos', '10 anos'], 2)),
+  tema('RAC', padrao('quiz-trein-sep', 'Treinamento · SEP',
+    'Qual é a carga horária do curso de Segurança no Sistema Elétrico de Potência (SEP), da RAC 10?',
+    'SEP: 40h de formação, com reciclagem de 8h a cada 2 anos.',
+    ['8 horas', '20 horas', '40 horas', '80 horas'], 2)),
+  tema('RAC', padrao('quiz-trein-nr', 'Treinamento · RAC e NR',
+    'Qual Norma Regulamentadora está ligada à RAC 06?',
+    'RAC 01: NR 35. RAC 06: NR 33. RAC 10: NR 10.',
+    ['NR 33', 'NR 35', 'NR 10', 'NR 12'], 0)),
+
+  // ---------------------------------------------------------------- Demais Regras de Ouro
+  tema('OURO', regraOuro('quiz-ouro-altura', 'Regra de Ouro · Altura',
+    'Há uma lâmpada para trocar a 2,5 m e você não é autorizado para trabalho em altura. O que fazer?',
+    'Nunca trabalhe em altura (a partir de 1,8 m) sem treinamento, autorização e cinto fixado em ancoragem apropriada.', [
+      { texto: 'Subir rápido numa escada, só desta vez', cartao: 'AMARELO' },
+      { texto: 'Não executar e acionar quem é treinado e autorizado', correta: true },
+      { texto: 'Subir em tambores empilhados', cartao: 'VERMELHO' },
+      { texto: 'Pedir a um colega que também não é autorizado' },
+      { texto: 'Subir sem cinto porque o serviço é curto' },
+    ])),
+  tema('OURO', regraOuro('quiz-ouro-veiculos', 'Regra de Ouro · Veículos',
+    'Um colega pede para você manobrar uma empilhadeira que você não é autorizado a operar. E agora?',
+    'Nunca opere veículos e equipamentos móveis sem treinamento, autorização e dispositivos de segurança. Respeite o plano de trânsito.', [
+      { texto: 'Manobrar devagar, só alguns metros', cartao: 'AMARELO' },
+      { texto: 'Operar, porque você já viu como se faz', cartao: 'VERMELHO' },
+      { texto: 'Operar sem cinto para descer mais rápido' },
+      { texto: 'Recusar e chamar o operador autorizado', correta: true },
+      { texto: 'Operar com o colega orientando ao lado' },
+    ])),
+  tema('OURO', regraOuro('quiz-ouro-bloqueio', 'Regra de Ouro · Zero Energia',
+    'Um colega já colocou o cadeado dele no equipamento e você vai ajudar na manutenção. O que fazer?',
+    'Só intervenha com todas as fontes bloqueadas, identificadas e testadas com zero energia. Cada pessoa usa o próprio bloqueio.', [
+      { texto: 'Aplicar o seu próprio cadeado e conferir a zero energia', correta: true },
+      { texto: 'Confiar no cadeado do colega', cartao: 'AMARELO' },
+      { texto: 'Tirar o cadeado dele para colocar o seu', cartao: 'VERMELHO' },
+      { texto: 'Ajudar apenas segurando as peças, sem cadeado' },
+      { texto: 'Começar e colocar o cadeado depois' },
+    ])),
+  tema('OURO', regraOuro('quiz-ouro-carga', 'Regra de Ouro · Carga Suspensa',
+    'Sua ferramenta caiu dentro da área isolada de um içamento em andamento. O que você faz?',
+    'Nunca se posicione em área isolada ou sob carga suspensa, nem opere equipamentos de movimentação não certificados.', [
+      { texto: 'Passar rapidinho por baixo da carga', cartao: 'VERMELHO' },
+      { texto: 'Entrar só pela borda do isolamento', cartao: 'AMARELO' },
+      { texto: 'Pedir ao sinaleiro para buscar com a carga no alto' },
+      { texto: 'Esperar a carga ser baixada e a área ser liberada', correta: true },
+      { texto: 'Levantar a fita e puxar a ferramenta com um cabo' },
+    ])),
+  tema('OURO', regraOuro('quiz-ouro-confinado', 'Regra de Ouro · Espaço Confinado',
+    'O vigia precisa sair por alguns minutos bem quando você vai entrar no tanque. O que fazer?',
+    'Nunca trabalhe sozinho em espaço confinado, nem sem treinamento, autorização, permissão de entrada e EPI.', [
+      { texto: 'Entrar e dar notícias pelo rádio', cartao: 'AMARELO' },
+      { texto: 'Não entrar enquanto não houver vigia na entrada', correta: true },
+      { texto: 'Entrar sozinho e terminar rápido', cartao: 'VERMELHO' },
+      { texto: 'Deixar a permissão na entrada no lugar do vigia' },
+      { texto: 'Pedir a quem passar para olhar de vez em quando' },
+    ])),
+  tema('OURO', regraOuro('quiz-ouro-restrita', 'Regra de Ouro · Área Restrita',
+    'A porta da subestação está aberta e é o caminho mais curto até o seu posto. O que fazer?',
+    'Nunca entre sem autorização em áreas de produção, de rejeitos, salas elétricas, subestações ou outra área restrita.', [
+      { texto: 'Atravessar sem encostar em nada', cartao: 'AMARELO' },
+      { texto: 'Atravessar mexendo no celular', cartao: 'VERMELHO' },
+      { texto: 'Dar a volta e avisar que a porta está aberta', correta: true },
+      { texto: 'Passar junto com um eletricista conhecido' },
+      { texto: 'Entrar, fechar a porta por dentro e atravessar' },
+    ])),
+  tema('OURO', regraOuro('quiz-ouro-analise', 'Regra de Ouro · Análise de Risco',
+    'A tarefa mudou no meio do turno e surgiu um risco que não está na análise. O que fazer?',
+    'Nunca realize uma atividade sem conhecer os riscos e cumprir todas as medidas de controle exigidas.', [
+      { texto: 'Continuar, porque a análise já foi assinada', cartao: 'AMARELO' },
+      { texto: 'Parar, revisar a análise com a equipe e aplicar os controles', correta: true },
+      { texto: 'Redobrar a atenção e seguir sem avisar ninguém', cartao: 'VERMELHO' },
+      { texto: 'Anotar o risco para revisar no fim do dia' },
+      { texto: 'Pedir a um colega que assine por todos' },
+    ])),
+
+  // ---------------------------------------------------------------- Omega Service (dados enviados)
+  tema('OMEGA', padrao('quiz-omega-data', 'Omega Service · Aniversário',
+    'Em que data a Omega Service foi fundada?',
+    'A Omega Service foi fundada em 7 de dezembro de 2004, em Parauapebas (PA).',
+    ['15 de março de 2004', '7 de dezembro de 2004', '1º de maio de 2005', '7 de setembro de 2006'], 1)),
+  tema('OMEGA', padrao('quiz-omega-atuacao', 'Omega Service · O que fazemos',
+    'Qual destas é uma área de atuação da Omega Service?',
+    'Serviços industriais, montagem e manutenção eletromecânica, estruturas metálicas, obras civis e elétricas e logística.',
+    ['Montagem e manutenção eletromecânica', 'Transporte aéreo de passageiros', 'Produção de alimentos', 'Serviços bancários'], 0)),
+
+  // ---------------------------------------------------------------- Dinâmicas: demais RACs
+  tema('DINAMICA', puzzleRac('quiz-din-racs-2', null, 'Ligue a RAC ao tema (2)',
+    'Ligue cada RAC ao assunto que ela trata.',
+    'RAC 05: içamento. RAC 07: proteção de máquinas. RAC 08: estabilidade de solo. RAC 09: explosivos.',
+    { tipo: 'PAIR_MATCH', pares: [
+      par('RAC 05', 'Içamento de carga'), par('RAC 07', 'Proteção de máquinas'),
+      par('RAC 08', 'Estabilidade de solo'), par('RAC 09', 'Explosivos')] })),
+  tema('DINAMICA', puzzleRac('quiz-din-racs-3', null, 'Ligue a RAC ao tema (3)',
+    'Ligue cada RAC ao assunto que ela trata.',
+    'RAC 03: equipamentos móveis. RAC 10: eletricidade. RAC 11: metal líquido.',
+    { tipo: 'PAIR_MATCH', pares: [
+      par('RAC 03', 'Operação de equipamentos móveis'), par('RAC 10', 'Trabalhos em eletricidade'),
+      par('RAC 11', 'Metal líquido')] })),
 ];
 
 // ---- A Final (desempate) -------------------------------------------------
@@ -286,51 +437,76 @@ async function upsert(item, ordem) {
   return rows[0];
 }
 
-async function main() {
-  // No deploy (`--if-empty`) só carrega em banco sem perguntas, para não
-  // sobrescrever o que o ADM editou.
-  if (process.argv.includes('--if-empty')) {
-    const { rows } = await query("SELECT 1 FROM activities WHERE opcoes <> '[]'::jsonb LIMIT 1");
-    if (rows.length) {
-      console.log('[Seed] Banco já tem perguntas; nada a fazer.');
-      return;
-    }
-  }
+/** Anota que a pergunta já foi carregada uma vez (o reset não apaga este registro). */
+async function remember(slug) {
+  await query(
+    `INSERT INTO event_log (event_type, payload)
+     SELECT 'seed_question', jsonb_build_object('slug', $1::text)
+      WHERE NOT EXISTS (
+        SELECT 1 FROM event_log WHERE event_type = 'seed_question' AND payload->>'slug' = $1::text
+      )`,
+    [slug]
+  );
+}
 
+/**
+ * Carrega as perguntas. Com `onlyNew` (deploy) só entra o que nunca foi
+ * carregado: não sobrescreve o que o ADM editou nem traz de volta o que apagou.
+ */
+export async function seedContent({ onlyNew = false } = {}) {
   console.log('[Seed] Validando conteúdo...');
   CONTENT.forEach(validate);
 
-  await removePlaceholders();
-  const old = await query("DELETE FROM activities WHERE slug LIKE 'evt-%'");
-  if (old.rowCount) console.log(`[Seed] Removida(s) ${old.rowCount} pergunta(s) da versão anterior.`);
+  const known = new Set();
+  if (onlyNew) {
+    const { rows } = await query(
+      `SELECT slug FROM activities
+        UNION SELECT payload->>'slug' FROM event_log WHERE event_type = 'seed_question'`
+    );
+    rows.forEach((row) => known.add(row.slug));
+  } else {
+    await removePlaceholders();
+    const old = await query("DELETE FROM activities WHERE slug LIKE 'evt-%'");
+    if (old.rowCount) console.log(`[Seed] Removida(s) ${old.rowCount} pergunta(s) da versão anterior.`);
+  }
 
   const counts = { PADRAO: 0, REGRA_OURO: 0, PUZZLE_RAC: 0 };
+  let loaded = 0;
 
   for (let i = 0; i < CONTENT.length; i += 1) {
     const item = CONTENT[i];
     const ordem = i + 1;
-    const row = await upsert(item, ordem);
-    if (item.slug !== A_FINAL.slug) counts[item.activityType] += 1;
-    console.log(`  [+] #${String(row.id).padStart(3)}  ordem ${String(ordem).padStart(2)}  ${item.activityType.padEnd(10)}  ${item.titulo}`);
+    if (!known.has(item.slug)) {
+      const row = await upsert(item, ordem);
+      loaded += 1;
+      if (item.slug !== A_FINAL.slug) counts[item.activityType] += 1;
+      console.log(`  [+] #${String(row.id).padStart(3)}  ordem ${String(ordem).padStart(2)}  ${item.activityType.padEnd(10)}  ${item.titulo}`);
+    }
+    await remember(item.slug);
   }
 
   console.log('\n[Seed] Concluído:');
   console.log(`  • Perguntas Padrão ..... ${counts.PADRAO}`);
   console.log(`  • Regras de Ouro ....... ${counts.REGRA_OURO}`);
   console.log(`  • Puzzles de RAC ....... ${counts.PUZZLE_RAC}`);
-  console.log(`  • A Final .............. 1 (eh_final = TRUE)`);
-  console.log(`  • Total ................ ${CONTENT.length} desafios`);
+  console.log(`  • Total carregado ...... ${loaded} de ${CONTENT.length} desafios`);
 }
 
-main()
-  .then(() => pool.end())
-  .then(() => process.exit(0))
-  .catch(async (err) => {
-    console.error('[Seed] Falha:', err.message);
-    try {
-      await pool.end();
-    } catch {
-      /* ignore */
-    }
-    process.exit(1);
-  });
+// Execução direta via CLI: node scripts/seed-content.js [--only-new]
+const isDirectRun =
+  process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
+
+if (isDirectRun) {
+  seedContent({ onlyNew: process.argv.includes('--only-new') })
+    .then(() => pool.end())
+    .then(() => process.exit(0))
+    .catch(async (err) => {
+      console.error('[Seed] Falha:', err.message);
+      try {
+        await pool.end();
+      } catch {
+        /* ignore */
+      }
+      process.exit(1);
+    });
+}

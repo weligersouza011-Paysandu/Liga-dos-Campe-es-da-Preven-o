@@ -21,8 +21,8 @@ já saiu não volta até você usar **Resetar Partida**.
 O participante entra com **nome + matrícula**; quem não estava cadastrado é
 cadastrado na hora.
 
-Para carregar as 20 perguntas novas (+1 de desempate), com o banco no ar, rode
-`npm run db:seed`. Esse comando **apaga as 23 perguntas antigas** e as respostas
+Para carregar as 45 perguntas (+1 de desempate), listadas em
+[PERGUNTAS.md](PERGUNTAS.md), com o banco no ar, rode `npm run db:seed`. Esse comando **apaga as 23 perguntas antigas** e as respostas
 dadas a elas; use depois **Resetar Partida** para zerar os pontos de ensaio.
 As seções 6 e 7 abaixo ainda descrevem o conteúdo antigo.
 
