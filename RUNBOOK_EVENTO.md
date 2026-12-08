@@ -43,10 +43,10 @@ DB_POOL_MAX=20
 
 1. **Suba o projeto para o GitHub** (branch `main`). O `render.yaml` na raiz é o
    Blueprint (Infrastructure as Code).
-2. **Crie o banco no Neon** (<https://console.neon.tech>), de preferência na região
-   AWS US West (Oregon), a mesma do Render. Copie a *connection string*.
+2. **Crie o banco no Neon** (<https://console.neon.tech>) na região AWS US East
+   (Ohio), a mesma do `render.yaml`. Copie a *connection string*.
    Depois, em **Render Dashboard → New → Blueprint**, aponte para o repositório;
-   o Render cria o Web Service `liga-campeoes-prevencao` (Node, free, oregon).
+   o Render cria o Web Service `liga-campeoes-prevencao` (Node, free, ohio).
 3. **Preencha as variáveis** que o Render pedir (`sync: false`): `DATABASE_URL`
    (a do Neon), `ADMIN_USERNAME` e `ADMIN_PASSWORD`. As demais são geradas.
 4. **Aguarde o primeiro build.** O `buildCommand` é `npm install && npm run build`:

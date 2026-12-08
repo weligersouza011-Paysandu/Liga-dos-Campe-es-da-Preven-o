@@ -9,7 +9,7 @@ services:
     name: liga-campeoes-prevencao
     runtime: node
     plan: free
-    region: oregon
+    region: ohio # mesma região do banco no Neon (AWS us-east-2)
     branch: main
     rootDir: .
     autoDeploy: true
