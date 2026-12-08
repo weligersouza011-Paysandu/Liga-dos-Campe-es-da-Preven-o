@@ -28,8 +28,7 @@ services:
       # Segredo para assinatura dos tokens do ADM (gerado pelo Render)
       - key: AUTH_SECRET
         generateValue: true
-      # Credenciais do ADM: informe manualmente no dashboard (sync: false)
-      - key: ADMIN_USERNAME
-        sync: false
-      - key: ADMIN_PASSWORD
-        sync: false
+      # Mesa do ADM SEM login (quem tiver o link comanda o jogo). Para religar:
+      # remova ADMIN_OPEN e defina ADMIN_USERNAME e ADMIN_PASSWORD no dashboard.
+      - key: ADMIN_OPEN
+        value: "true"

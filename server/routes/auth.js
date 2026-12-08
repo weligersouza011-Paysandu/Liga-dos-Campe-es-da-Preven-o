@@ -17,6 +17,9 @@ const router = Router();
 const SECRET = process.env.AUTH_SECRET || process.env.JWT_SECRET || 'dev-secret-nao-usar-em-producao';
 const TOKEN_TTL_MS = 1000 * 60 * 60 * 12; // 12 horas
 
+/** `ADMIN_OPEN=true` dispensa o login: quem abrir `/admin` comanda o jogo. */
+const ADMIN_OPEN = process.env.ADMIN_OPEN === 'true';
+
 function signToken(payload) {
   const body = Buffer.from(JSON.stringify(payload)).toString('base64url');
   const signature = crypto.createHmac('sha256', SECRET).update(body).digest('base64url');
@@ -24,6 +27,7 @@ function signToken(payload) {
 }
 
 export function verifyToken(token) {
+  if (ADMIN_OPEN) return { sub: 0, username: 'ADM', role: 'admin' };
   if (!token || typeof token !== 'string' || !token.includes('.')) return null;
 
   const [body, signature] = token.split('.');
@@ -95,7 +99,7 @@ router.post('/login', loginHandler);
 router.post('/adm', loginHandler);
 
 router.get('/me', requireAdmin, (req, res) => {
-  res.json({ admin: { id: req.admin.sub, username: req.admin.username } });
+  res.json({ admin: { id: req.admin.sub, username: req.admin.username }, open: ADMIN_OPEN });
 });
 
 export default router;

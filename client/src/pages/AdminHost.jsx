@@ -25,6 +25,7 @@ const TABS = [
  */
 export default function AdminHost() {
   const [authenticated, setAuthenticated] = useState(Boolean(getToken()));
+  const [openAccess, setOpenAccess] = useState(false); // servidor sem login
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -79,13 +80,20 @@ export default function AdminHost() {
     ]);
   }, [reloadActivities, reloadParticipants, reloadTeams]);
 
-  // Valida o token salvo ao abrir a tela.
+  // Ao abrir a tela, entra direto se o token salvo valer ou se não houver login.
   useEffect(() => {
-    if (!getToken()) return;
-    api.me().catch(() => {
-      setToken(null);
-      setAuthenticated(false);
-    });
+    const saved = getToken();
+    api.me().then(
+      (data) => {
+        setOpenAccess(Boolean(data.open));
+        setAuthenticated(true);
+      },
+      () => {
+        if (!saved) return;
+        setToken(null);
+        setAuthenticated(false);
+      }
+    );
   }, []);
 
   // Conexão, assinatura dos eventos e carga inicial após autenticar.
@@ -271,10 +279,12 @@ export default function AdminHost() {
                 <WifiOff className="h-4 w-4" /> offline
               </span>
             )}
-            <button type="button" onClick={handleLogout} className="btn-ghost !px-3 !py-2 text-sm">
-              <LogOut className="h-4 w-4" />
-              Sair
-            </button>
+            {!openAccess && (
+              <button type="button" onClick={handleLogout} className="btn-ghost !px-3 !py-2 text-sm">
+                <LogOut className="h-4 w-4" />
+                Sair
+              </button>
+            )}
           </div>
         }
       />
