@@ -22,8 +22,11 @@ import { describeAnswer, evaluatePuzzle, normalizePuzzle, toPublicPuzzle } from 
 /** Penalidade (em pontos) por cartão recebido. */
 export const CARD_PENALTIES = { AMARELO: -5, VERMELHO: -10 };
 
+/** Fases em que os celulares podem responder (rodada normal e A Final). */
+export const ANSWER_PHASES = ['IN_ROUND', 'FINAL_TIEBREAKER'];
+
 /** Fases em que o gabarito já pode ser revelado publicamente. */
-export const REVEAL_PHASES = ['VAR_REVIEW', 'LEADERBOARD', 'FINAL_TIEBREAKER', 'PODIUM'];
+export const REVEAL_PHASES = ['VAR_REVIEW', 'LEADERBOARD', 'PODIUM'];
 
 function httpError(status, message) {
   const err = new Error(message);
@@ -286,8 +289,12 @@ export async function submitAnswer({ participantId, optionKey, solution }) {
   if (!participantId) throw httpError(400, 'Participante não identificado.');
 
   const state = await getGameState();
-  if (state.phase !== 'IN_ROUND') {
+  if (!ANSWER_PHASES.includes(state.phase)) {
     throw httpError(409, 'A rodada não está aberta para respostas.');
+  }
+  // Sem finalistas definidos pela mesa, a pergunta da Final vale para todos.
+  if (state.phase === 'FINAL_TIEBREAKER' && state.finalistIds.length && !state.finalistIds.includes(participantId)) {
+    throw httpError(403, 'Na Final, só os finalistas respondem.');
   }
   if (!state.activeActivityId) {
     throw httpError(409, 'Nenhum desafio ativo no momento.');
@@ -443,7 +450,7 @@ export async function publishRoundStats(io, activityId) {
 
 /**
  * Snapshot unificado do estado da rodada para uma tela (celular/telão).
- * Em IN_ROUND o gabarito nunca é incluído. Nas demais fases, `reveal` é exposto.
+ * Enquanto se responde (ANSWER_PHASES) o gabarito nunca é incluído.
  */
 export async function buildRoundSnapshot(participantId = null) {
   const gameState = await getGameState();

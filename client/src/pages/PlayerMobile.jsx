@@ -355,8 +355,11 @@ export default function PlayerMobile() {
 
   // Placar individual (Fase 6)
   const myEntry = standings?.ranking?.find((entry) => entry.id === participant?.id) || null;
-  const finalistIds = standings?.gameState?.finalistIds || gameState?.finalistIds || [];
+  const finalistIds = gameState?.finalistIds || standings?.gameState?.finalistIds || [];
   const isFinalist = Boolean(participant?.id && finalistIds.includes(participant.id));
+  const isFinal = phase.value === 'FINAL_TIEBREAKER';
+  // Na Final respondem os finalistas; sem finalistas definidos, todos.
+  const canAnswer = phase.value === 'IN_ROUND' || (isFinal && (isFinalist || finalistIds.length === 0));
   const finalistList =
     standings?.finalists?.length > 0 ? standings.finalists : standings?.tie?.tiedParticipants || [];
 
@@ -575,8 +578,33 @@ export default function PlayerMobile() {
             </div>
           )}
 
+          {/* -------------------------------------------- A Final: chamada */}
+          {isFinal && (
+            <div
+              className={`card anim-pop flex flex-col items-center gap-2 text-center ${
+                canAnswer ? 'border-danger/60 bg-danger/10' : 'border-night-600'
+              }`}
+            >
+              {canAnswer ? (
+                <>
+                  <Siren className="anim-pulse h-9 w-9 text-danger" />
+                  <p className="display text-2xl font-bold text-danger">
+                    {isFinalist ? 'VOCÊ ESTÁ NA FINAL!' : 'A FINAL!'}
+                  </p>
+                  <p className="text-sm text-silver/80">Desempate valendo o título. Dê o seu melhor lance!</p>
+                </>
+              ) : (
+                <>
+                  <Users className="h-8 w-8 text-silver/70" />
+                  <p className="display text-xl font-bold text-white">A final está rolando</p>
+                  <p className="text-sm text-silver/70">Só os finalistas respondem. Sua torcida ainda pode levar o título!</p>
+                </>
+              )}
+            </div>
+          )}
+
           {/* -------------------------------------------- Rodada ao vivo */}
-          {phase.value === 'IN_ROUND' && (
+          {canAnswer && (
             <div className="flex flex-col gap-4">
               {!activity ? (
                 <div className="card flex flex-col items-center gap-3 py-10 text-center">
@@ -903,30 +931,10 @@ export default function PlayerMobile() {
             </div>
           )}
 
-          {/* -------------------------------------------- A Final */}
-          {phase.value === 'FINAL_TIEBREAKER' && (
+          {/* -------------------------------------------- A Final: quem está em campo */}
+          {isFinal && (
             <div className="flex flex-col gap-4">
-              <div
-                className={`card anim-pop flex flex-col items-center gap-2 text-center ${
-                  isFinalist ? 'border-danger/60 bg-danger/10' : 'border-night-600'
-                }`}
-              >
-                {isFinalist ? (
-                  <>
-                    <Siren className="anim-pulse h-9 w-9 text-danger" />
-                    <p className="display text-2xl font-bold text-danger">VOCÊ ESTÁ NA FINAL!</p>
-                    <p className="text-sm text-silver/80">Desempate valendo o título. Dê o seu melhor lance!</p>
-                  </>
-                ) : (
-                  <>
-                    <Users className="h-8 w-8 text-silver/70" />
-                    <p className="display text-xl font-bold text-white">A final está rolando</p>
-                    <p className="text-sm text-silver/70">Sua torcida ainda pode levar o título!</p>
-                  </>
-                )}
-              </div>
-
-              {activity && (
+              {!canAnswer && activity && (
                 <div className="card flex flex-col gap-2 border-gold/40">
                   <p className="text-xs uppercase tracking-widest text-silver/60">Desafio decisivo</p>
                   <p className="display text-xl font-bold text-white">{activity.titulo}</p>

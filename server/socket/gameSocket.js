@@ -30,6 +30,7 @@ import { getGameState, setGamePhase, setActiveActivity, setFinalists } from '../
 import { getTeamsSnapshot } from '../routes/teams.js';
 import { verifyToken } from '../routes/auth.js';
 import {
+  ANSWER_PHASES,
   buildReveal,
   getParticipantResult,
   publishRoundStats,
@@ -208,10 +209,25 @@ export function registerGameSocket(io) {
 
   let spinning = false;
 
-  /** Quando todos os conectados respondem: mostra o gabarito e depois o ranking. */
+  /** Ao entrar em A Final, coloca na tela o desafio marcado como decisivo. */
+  const activateFinalActivity = async () => {
+    const { activeActivityId } = await getGameState();
+    const { rows } = await query(
+      'SELECT id FROM activities WHERE eh_final ORDER BY (id = $1) DESC NULLS LAST, ordem, id LIMIT 1',
+      [activeActivityId]
+    );
+    if (rows.length && rows[0].id !== activeActivityId) await setActiveActivity(rows[0].id);
+  };
+
+  /** Quando todos respondem: mostra o gabarito e depois o ranking. */
   const closeIfEveryoneAnswered = async (activityId) => {
     try {
-      const ids = [...new Set(snapshotPlayers().map((p) => p.participantId).filter(Boolean))];
+      const { phase, finalistIds } = await getGameState();
+      // Na Final com finalistas definidos, espera por eles; senão, por quem está conectado.
+      const ids =
+        phase === 'FINAL_TIEBREAKER' && finalistIds.length
+          ? finalistIds
+          : [...new Set(snapshotPlayers().map((p) => p.participantId).filter(Boolean))];
       if (!ids.length) return;
       const { rows } = await query(
         `SELECT COUNT(*)::int AS pending FROM participants p
@@ -222,7 +238,7 @@ export function registerGameSocket(io) {
       if (rows[0].pending > 0) return;
 
       const state = await getGameState();
-      if (state.phase !== 'IN_ROUND' || state.activeActivityId !== activityId) return;
+      if (!ANSWER_PHASES.includes(state.phase) || state.activeActivityId !== activityId) return;
 
       const review = await setGamePhase('VAR_REVIEW');
       io.emit('game:phase', review);
@@ -357,10 +373,18 @@ export function registerGameSocket(io) {
       }
 
       try {
+        const entraNaFinal = String(phase || '').toUpperCase() === 'FINAL_TIEBREAKER';
+        if (entraNaFinal) await activateFinalActivity();
+
         const gameState = await setGamePhase(phase, message ?? null);
         io.emit('game:phase', gameState);
         io.emit('game:state', gameState);
         console.log(`[Socket] Fase alterada para ${gameState.phase} por ${socket.id}`);
+
+        if (entraNaFinal) {
+          cancelRoundStats();
+          await publishRoundStats(io, gameState.activeActivityId);
+        }
 
         // Ao abrir a Revisão do VAR, revela o lance para tv/admin/players e
         // publica o resultado individual em cada celular.

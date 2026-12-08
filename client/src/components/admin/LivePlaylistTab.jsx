@@ -55,7 +55,7 @@ export default function LivePlaylistTab({
   const phase = phaseInfo(gameState?.phase);
   const activeId = gameState?.activeActivityId ?? null;
   const activeActivity = activities.find((a) => a.id === activeId) || null;
-  const isInRound = gameState?.phase === 'IN_ROUND';
+  const isInRound = ['IN_ROUND', 'FINAL_TIEBREAKER'].includes(gameState?.phase);
 
   // Placar/destaques (Fase 6) para a condução da A Final.
   const ranking = standings?.ranking || [];

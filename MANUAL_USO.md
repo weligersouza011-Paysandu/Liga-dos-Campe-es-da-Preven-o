@@ -159,10 +159,12 @@ do VAR.
 - Alerta de empate no topo (quando houver).
 - Lista de candidatos (**Selecionar todos os empatados** / **Limpar**) e
   **Salvar finalistas**.
-- **Entrar em A Final** coloca o evento em `Desempate Final` e registra os
-  empatados como finalistas.
-- **Desafio Decisivo (A Final)** mostra o desafio marcado como A Final, com o
-  botão **Ativar desafio decisivo**.
+- **Entrar em A Final** coloca o evento em `Desempate Final`, registra os
+  empatados como finalistas e abre o desafio decisivo para eles responderem.
+  Sem finalistas definidos, **todos** respondem. A rodada fecha sozinha quando
+  todos os finalistas respondem, ou no botão **Abrir VAR**.
+- **Desafio Decisivo (A Final)** mostra o desafio marcado como A Final, que
+  entra na tela automaticamente.
 
 **Playlist da Partida** — a lista dos desafios na ordem do jogo. Em cada linha:
 
@@ -223,7 +225,8 @@ Durante o jogo, conforme a fase:
 - **Revisão do VAR:** vê o veredito (acertou / errou / **cartão amarelo** /
   **cartão vermelho**), o gabarito e a **Explicação do VAR**.
 - **Placar:** sua posição, o Top 5 e a Torcida Campeã.
-- **Desempate Final:** aviso se você está em campo na final + a lista de
+- **Desempate Final:** os finalistas veem a pergunta decisiva com as
+  alternativas e respondem; os demais acompanham a pergunta e a lista de
   finalistas.
 - **Pódio:** sua posição final, o pódio, a Torcida Campeã e os destaques.
 

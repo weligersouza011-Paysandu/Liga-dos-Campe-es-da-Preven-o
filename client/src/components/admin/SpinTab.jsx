@@ -19,7 +19,9 @@ export default function SpinTab({ gameState, standings, activities, totalOnline,
   const [bombs, setBombs] = useState([]);
 
   const phase = gameState?.phase;
-  const inRound = phase === 'IN_ROUND';
+  const isFinal = phase === 'FINAL_TIEBREAKER';
+  const inRound = phase === 'IN_ROUND' || isFinal;
+  const expected = (isFinal && gameState.finalistIds?.length) || totalOnline;
   const activeId = gameState?.activeActivityId ?? null;
   const remaining = activities.filter((a) => !a.jogada && !a.ehFinal).length;
   const answered = stats?.activityId === activeId ? stats.total : 0;
@@ -136,7 +138,7 @@ export default function SpinTab({ gameState, standings, activities, totalOnline,
             {inRound ? (
               <>
                 <p className="display text-5xl font-bold text-electric-light">
-                  {answered} <span className="text-2xl text-silver/70">de {totalOnline} responderam</span>
+                  {answered} <span className="text-2xl text-silver/70">de {expected} responderam</span>
                 </p>
                 <button
                   type="button"
