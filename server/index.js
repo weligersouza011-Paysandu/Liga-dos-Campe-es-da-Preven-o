@@ -26,6 +26,7 @@ import playerRouter from './routes/player.js';
 import roundRouter from './routes/round.js';
 import standingsRouter from './routes/standings.js';
 import { registerGameSocket } from './socket/gameSocket.js';
+import { startPingPong } from './services/pingPong.js';
 
 dotenv.config();
 
@@ -52,6 +53,13 @@ app.set('io', io);
 
 app.use(cors({ origin: corsOrigin }));
 app.use(express.json({ limit: '1mb' }));
+
+// ---- Keep-alive (ping-pong) ----------------------------------------------
+// Responde "pong" sem consultar o banco. Quem chama: o próprio servidor e o
+// agendador externo, para o Render não hibernar (ver PING_PONG.md).
+const pong = (req, res) => res.json({ status: 'online', message: 'pong', timestamp: new Date().toISOString() });
+app.get('/ping', pong);
+app.get('/api/ping', pong);
 
 // ---- Rotas da API --------------------------------------------------------
 app.use('/api/health', healthRouter);
@@ -88,6 +96,8 @@ if (fs.existsSync(clientDist)) {
 registerGameSocket(io);
 
 // ---- Boot ----------------------------------------------------------------
+let stopPingPong = () => {};
+
 async function bootstrap() {
   try {
     await initDb();
@@ -103,6 +113,7 @@ async function bootstrap() {
   server.listen(PORT, () => {
     console.log(`[Server] Liga dos Campeões da Prevenção rodando na porta ${PORT}`);
     console.log(`[Server] Ambiente: ${process.env.NODE_ENV || 'development'}`);
+    stopPingPong = startPingPong();
   });
 }
 
@@ -111,6 +122,7 @@ bootstrap();
 // Encerramento gracioso (Render envia SIGTERM no deploy).
 process.on('SIGTERM', () => {
   console.log('[Server] SIGTERM recebido. Encerrando...');
+  stopPingPong();
   io.close();
   server.close(() => process.exit(0));
 });
