@@ -16,6 +16,7 @@
     "db:init": "node server/database/initDb.js",
     "db:seed": "node scripts/seed-content.js",
     "db:demo": "node scripts/seed-demo.js",
+    "db:cerimonia": "node scripts/seed-cerimonia.js",
     "local": "node .local/run-all.mjs",
     "load-test": "node scripts/load-test.js",
     "postinstall": "npm --prefix client install --include=dev"

@@ -79,3 +79,18 @@
 .cer-vazio { color: var(--cer-mute); }
 .cer-switch { display: flex; align-items: center; gap: 0.6rem; font-size: 0.9rem; color: var(--cer-rose); cursor: pointer; }
 .cer-switch input { width: 1.15rem; height: 1.15rem; accent-color: var(--cer-gold); }
+
+/* ---------- modo apresentador (notebook do mestre de cerimônias) ---------- */
+.cer-pres { position: fixed; inset: 0; overflow: auto; padding: 1rem; background: radial-gradient(80% 50% at 50% 0%, rgba(214, 58, 86, 0.5), transparent 70%), linear-gradient(180deg, #7a0f24, var(--cer-red) 20%, var(--cer-red-mid) 60%, var(--cer-red-night)); }
+.cer-pres-grid { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: start; }
+@media (max-width: 900px) { .cer-pres-grid { grid-template-columns: minmax(0, 1fr); } }
+.cer-fala { font-size: 1.55rem; line-height: 1.6; white-space: pre-wrap; color: #fff; font-weight: 500; }
+.cer-cena { display: inline-block; background: rgba(242, 193, 78, 0.18); color: var(--cer-gold-light); border: 1px solid var(--cer-gold); border-radius: 0.4rem; padding: 0 0.45rem; font-weight: 800; font-size: 0.78em; letter-spacing: 0.04em; line-height: 1.5; }
+.cer-pres-nome { font-weight: 800; font-size: 2rem; color: var(--cer-gold-light); line-height: 1.15; }
+.cer-lista-item { display: flex; align-items: center; gap: 0.6rem; width: 100%; text-align: left; padding: 0.45rem 0.6rem; border-radius: 0.6rem; border: 1px solid transparent; background: transparent; color: #fff; cursor: pointer; font-size: 0.9rem; }
+.cer-lista-item:hover:not(:disabled) { background: rgba(255, 255, 255, 0.08); }
+.cer-lista-item.cer-atual { background: rgba(242, 193, 78, 0.18); border-color: var(--cer-gold); }
+.cer-lista-item:disabled { opacity: 0.55; cursor: not-allowed; }
+.cer-pill { display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 9999px; padding: 0.15rem 0.65rem; font-size: 0.75rem; font-weight: 700; border: 1px solid var(--cer-line); }
+.cer-pill-ok { border-color: #7be3a6; color: #bff5d4; }
+.cer-pill-off { border-color: var(--cer-alert); color: #ffd2b8; }

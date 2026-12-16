@@ -27,6 +27,7 @@ import playerRouter from './routes/player.js';
 import roundRouter from './routes/round.js';
 import standingsRouter from './routes/standings.js';
 import { registerGameSocket } from './socket/gameSocket.js';
+import { registerCerimoniaSocket } from './socket/cerimoniaSocket.js';
 import { startPingPong } from './services/pingPong.js';
 
 dotenv.config();
@@ -53,7 +54,7 @@ const io = new SocketServer(server, {
 app.set('io', io);
 
 app.use(cors({ origin: corsOrigin }));
-app.use(express.json({ limit: '1mb' }));
+app.use(express.json({ limit: '4mb' }));
 
 // ---- Keep-alive (ping-pong) ----------------------------------------------
 // Responde "pong" sem consultar o banco. Quem chama: o próprio servidor e o
@@ -97,6 +98,7 @@ if (fs.existsSync(clientDist)) {
 
 // ---- Socket.IO -----------------------------------------------------------
 registerGameSocket(io);
+registerCerimoniaSocket(io);
 
 // ---- Boot ----------------------------------------------------------------
 let stopPingPong = () => {};

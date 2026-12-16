@@ -291,3 +291,19 @@ CREATE TABLE IF NOT EXISTS cerimonia_config (
   CONSTRAINT cerimonia_config_singleton CHECK (id = 1)
 );
 INSERT INTO cerimonia_config (id) VALUES (1) ON CONFLICT (id) DO NOTHING;
+
+-- ==========================================================================
+-- CERIMÔNIA - roteiro oficial (Manhã de Reconhecimento): horário, frases,
+-- vídeo, descrição, homenageados múltiplos, fala privada e avisos internos.
+-- Só acrescenta colunas. Itens antigos continuam válidos: sem `homenageados`,
+-- a leitura usa premiado/foto legados como único homenageado.
+-- ==========================================================================
+ALTER TABLE reconhecimentos ADD COLUMN IF NOT EXISTS horario      VARCHAR(40);
+ALTER TABLE reconhecimentos ADD COLUMN IF NOT EXISTS frases       JSONB NOT NULL DEFAULT '[]'::jsonb;
+ALTER TABLE reconhecimentos ADD COLUMN IF NOT EXISTS video        VARCHAR(400);
+ALTER TABLE reconhecimentos ADD COLUMN IF NOT EXISTS descricao    TEXT;
+ALTER TABLE reconhecimentos ADD COLUMN IF NOT EXISTS homenageados JSONB NOT NULL DEFAULT '[]'::jsonb;
+ALTER TABLE reconhecimentos ADD COLUMN IF NOT EXISTS fala         TEXT;   -- privada: nunca vai ao telão
+ALTER TABLE reconhecimentos ADD COLUMN IF NOT EXISTS aviso        TEXT;   -- interno: só no organizador
+ALTER TABLE reconhecimentos ADD COLUMN IF NOT EXISTS chave        VARCHAR(60); -- identifica itens da carga do roteiro
+CREATE UNIQUE INDEX IF NOT EXISTS idx_reconhecimentos_chave ON reconhecimentos (chave) WHERE chave IS NOT NULL;

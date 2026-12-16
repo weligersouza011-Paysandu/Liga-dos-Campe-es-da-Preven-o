@@ -4,6 +4,7 @@ import Music from './components/Music.jsx';
 import PlayerMobile from './pages/PlayerMobile.jsx';
 import AdminHost from './pages/AdminHost.jsx';
 import Apresentacao from './pages/Apresentacao.jsx';
+import Apresentador from './pages/Apresentador.jsx';
 
 export default function App() {
   // A cerimônia de reconhecimentos tem seu próprio som: sem a música de fundo.
@@ -21,6 +22,7 @@ export default function App() {
       <Route path="/admin" element={<AdminHost />} />
       {/* Cerimônia de reconhecimentos (tela cheia, sem menu) */}
       <Route path="/cerimonia/apresentar" element={<Apresentacao />} />
+      <Route path="/cerimonia/apresentador" element={<Apresentador />} />
       {/* rota antiga: redireciona mantendo os parâmetros */}
       <Route path="/reconhecimentos/apresentar" element={<Navigate to={`/cerimonia/apresentar${search}`} replace />} />
       <Route path="*" element={<Navigate to="/" replace />} />

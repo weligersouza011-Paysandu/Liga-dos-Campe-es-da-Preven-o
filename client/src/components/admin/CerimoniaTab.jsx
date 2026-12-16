@@ -1,45 +1,20 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  AlertTriangle, ArrowDown, ArrowUp, Copy, Eye, GripVertical, ImagePlus, Loader2, Megaphone, Pencil, Play, PlayCircle, Trash2, Trophy, X,
+  AlertTriangle, ArrowDown, ArrowUp, Clock, Copy, Eye, GripVertical, ImagePlus, Loader2, Megaphone, MonitorPlay, Pencil, Play, PlayCircle, Plus, Trash2, Trophy, X,
 } from 'lucide-react';
 
 import api from '../../services/api.js';
 import Foto from '../reconhecimentos/Foto.jsx';
+import comprimir from '../reconhecimentos/comprimirImagem.js';
 import '../reconhecimentos/cerimonia-tema.css';
 import '../reconhecimentos/reconhecimentos.css';
 
-const VAZIO = { tipo: 'RECONHECIMENTO', categoria: '', premiado: '', cargo: '', info: '', foto: null, fotoX: 50, fotoY: 50, fotoZoom: 1 };
-const MAX_LADO = 900;
-
-/** Reduz a imagem escolhida para um JPEG leve (cabe no limite do servidor). */
-async function comprimir(file) {
-  if (!file.type.startsWith('image/')) throw new Error('Escolha um arquivo de imagem.');
-  const url = URL.createObjectURL(file);
-  try {
-    const img = await new Promise((ok, no) => {
-      const i = new Image();
-      i.onload = () => ok(i);
-      i.onerror = () => no(new Error('Não foi possível ler a imagem.'));
-      i.src = url;
-    });
-    const k = Math.min(1, MAX_LADO / Math.max(img.naturalWidth, img.naturalHeight));
-    const c = document.createElement('canvas');
-    c.width = Math.round(img.naturalWidth * k);
-    c.height = Math.round(img.naturalHeight * k);
-    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-    let q = 0.86;
-    let out = c.toDataURL('image/jpeg', q);
-    while (out.length > 600_000 && q > 0.4) {
-      q -= 0.12;
-      out = c.toDataURL('image/jpeg', q);
-    }
-    return out;
-  } finally {
-    URL.revokeObjectURL(url);
-  }
-}
-
+const HOM_VAZIO = { nome: '', foto: null, x: 50, y: 50, zoom: 1 };
+const VAZIO = {
+  tipo: 'RECONHECIMENTO', categoria: '', descricao: '', premiado: '', cargo: '', info: '', horario: '', frasesTxt: '', video: '',
+  fala: '', aviso: '', foto: null, fotoX: 50, fotoY: 50, fotoZoom: 1, homenageados: [{ ...HOM_VAZIO }],
+};
 function Erro({ children }) {
   return (
     <p className="cer-erro" role="alert">
@@ -123,6 +98,8 @@ export default function CerimoniaTab() {
   const [arrastando, setArrastando] = useState(null);
   const [alvo, setAlvo] = useState(null);
   const arquivo = useRef(null);
+  const alvoFoto = useRef(null); // null = foto da fase; número = índice do homenageado
+  const escolher = (alvo) => { alvoFoto.current = alvo; arquivo.current?.click(); };
 
   const aplicar = (data) => {
     if (data.items) setItems(data.items);
@@ -148,11 +125,18 @@ export default function CerimoniaTab() {
     } else {
       const it = tipoOuItem;
       setEditId(it.id);
-      setForm({ tipo: it.tipo, categoria: it.categoria, premiado: it.premiado, cargo: it.cargo, info: it.info, foto: it.foto, fotoX: it.fotoX, fotoY: it.fotoY, fotoZoom: it.fotoZoom });
+      setForm({
+        tipo: it.tipo, categoria: it.categoria, descricao: it.descricao || '', premiado: it.tipo === 'FASE' ? it.premiado : '', cargo: it.cargo, info: it.info,
+        horario: it.horario || '', frasesTxt: (it.frases || []).join('\n'), video: it.video || '', fala: it.fala || '', aviso: it.aviso || '',
+        foto: it.foto, fotoX: it.fotoX, fotoY: it.fotoY, fotoZoom: it.fotoZoom,
+        homenageados: it.tipo === 'FASE' ? [] : (it.homenageados?.length ? it.homenageados.map((h) => ({ ...HOM_VAZIO, ...h })) : [{ ...HOM_VAZIO }]),
+      });
     }
     setFormAberto(true);
   };
   const fecharForm = () => { setFormAberto(false); setEditId(null); setForm(VAZIO); setErro(''); };
+
+  const setHom = (i, fn) => setForm((s) => ({ ...s, homenageados: s.homenageados.map((h, k) => (k === i ? fn(h) : h)) }));
 
   async function escolherFoto(e) {
     const file = e.target.files?.[0];
@@ -162,7 +146,8 @@ export default function CerimoniaTab() {
     setLendo(true);
     try {
       const foto = await comprimir(file);
-      setForm((s) => ({ ...s, foto, fotoX: 50, fotoY: 50, fotoZoom: 1 }));
+      if (alvoFoto.current === null) setForm((s) => ({ ...s, foto, fotoX: 50, fotoY: 50, fotoZoom: 1 }));
+      else setHom(alvoFoto.current, (h) => ({ ...h, foto, x: 50, y: 50, zoom: 1 }));
     } catch (err) {
       setErro(err.message);
     } finally {
@@ -176,10 +161,10 @@ export default function CerimoniaTab() {
     e.preventDefault();
     setErro('');
     if (!form.categoria.trim()) return setErro(fase ? 'Informe o título do letreiro.' : 'Informe a categoria.');
-    if (!fase && !form.premiado.trim()) return setErro('Informe o nome do premiado.');
+    const corpo = { ...form, frases: form.frasesTxt.split('\n').map((x) => x.trim()).filter(Boolean) };
     setSalvando(true);
     try {
-      aplicar(editId ? await api.updateReconhecimento(editId, form) : await api.createReconhecimento(form));
+      aplicar(editId ? await api.updateReconhecimento(editId, corpo) : await api.createReconhecimento(corpo));
       return fecharForm();
     } catch (err) {
       return setErro(err.message);
@@ -189,7 +174,7 @@ export default function CerimoniaTab() {
   }
 
   async function excluir(item) {
-    const nome = item.tipo === 'FASE' ? `a fase "${item.categoria}"` : `o reconhecimento "${item.categoria}" (${item.premiado})`;
+    const nome = item.tipo === 'FASE' ? `a fase "${item.categoria}"` : `o reconhecimento "${item.categoria}"${item.premiado ? ` (${item.premiado})` : ''}`;
     if (!window.confirm(`Excluir ${nome}? Isso não pode ser desfeito.`)) return;
     try {
       aplicar(await api.deleteReconhecimento(item.id));
@@ -254,6 +239,10 @@ export default function CerimoniaTab() {
     navigate(`/cerimonia/apresentar${q}`);
   };
 
+  const abrirApresentador = () => window.open('/cerimonia/apresentador', 'cerimonia-apresentador');
+  const pendentes = items.filter((x) => x.pendente);
+  const comAviso = items.filter((x) => x.aviso);
+
   return (
     <div className="cer-tema cer-wrap">
       <section className="cer-panel flex flex-wrap items-center justify-between gap-4">
@@ -267,6 +256,9 @@ export default function CerimoniaTab() {
           </button>
           <button type="button" className="cer-btn cer-btn-ghost" onClick={() => abrirForm('RECONHECIMENTO')}>
             <Trophy className="h-5 w-5" /> Adicionar reconhecimento
+          </button>
+          <button type="button" className="cer-btn cer-btn-ghost cer-btn-lg" disabled={!items.length} onClick={abrirApresentador} title="Abre a janela do mestre de cerimônias (fala, próximo item e controle do telão)">
+            <MonitorPlay className="h-6 w-6" /> Modo apresentador
           </button>
           <button type="button" className="cer-btn cer-btn-primary cer-btn-lg" disabled={!items.length} onClick={() => apresentar()}>
             <Play className="h-6 w-6" /> Apresentar
@@ -285,6 +277,17 @@ export default function CerimoniaTab() {
         <span className="cer-sub text-xs">Desligue se você criar essas fases no roteiro.</span>
       </section>
 
+      {pendentes.length > 0 && (
+        <p className="cer-erro" role="status">
+          <Clock className="h-5 w-5" />
+          <span>
+            <strong>{pendentes.length} reconhecimento(s) pendente(s)</strong>: falta informar o homenageado ({pendentes.map((x) => x.categoria).join(', ')}).
+            Enquanto não houver nome, a apresentação pula {pendentes.length === 1 ? 'este item' : 'estes itens'}.
+          </span>
+        </p>
+      )}
+      {comAviso.length > 0 && <p className="cer-sub text-xs">{comAviso.length} item(ns) com aviso interno (visível só aqui, nunca no telão).</p>}
+
       {erro && !formAberto && <Erro>{erro}</Erro>}
 
       {formAberto && (
@@ -296,18 +299,23 @@ export default function CerimoniaTab() {
             </h3>
             <button type="button" onClick={fecharForm} className="cer-icon-btn" aria-label="Fechar"><X className="h-5 w-5" /></button>
           </div>
+          <input ref={arquivo} type="file" accept="image/*" className="hidden" onChange={escolherFoto} />
           <div className="grid gap-5 md:grid-cols-[1fr_auto]">
             <div className="flex flex-col gap-3">
               <label className="cer-label">
                 {fase ? 'Título do letreiro *' : 'Categoria *'}
                 <input className="cer-field" value={form.categoria} maxLength={160} onChange={(e) => setForm((s) => ({ ...s, categoria: e.target.value }))} placeholder={fase ? 'Palavra do Gestor' : 'Pessoa Mais Legal'} />
               </label>
-              <label className="cer-label">
-                {fase ? <>Nome da pessoa <span className="cer-opt">(opcional)</span></> : 'Nome do premiado *'}
-                <input className="cer-field" value={form.premiado} maxLength={160} onChange={(e) => setForm((s) => ({ ...s, premiado: e.target.value }))} placeholder="Nome completo" />
-              </label>
-              {fase && (
+              {fase ? (
                 <>
+                  <label className="cer-label">
+                    Horário <span className="cer-opt">(opcional)</span>
+                    <input className="cer-field" value={form.horario} maxLength={20} onChange={(e) => setForm((s) => ({ ...s, horario: e.target.value }))} placeholder="08h30" />
+                  </label>
+                  <label className="cer-label">
+                    Nome da pessoa <span className="cer-opt">(opcional)</span>
+                    <input className="cer-field" value={form.premiado} maxLength={160} onChange={(e) => setForm((s) => ({ ...s, premiado: e.target.value }))} placeholder="Nome completo" />
+                  </label>
                   <label className="cer-label">
                     Cargo ou função <span className="cer-opt">(opcional)</span>
                     <input className="cer-field" value={form.cargo} maxLength={160} onChange={(e) => setForm((s) => ({ ...s, cargo: e.target.value }))} placeholder="Gerente de Operações" />
@@ -316,26 +324,74 @@ export default function CerimoniaTab() {
                     Informação complementar <span className="cer-opt">(opcional, texto curto)</span>
                     <textarea className="cer-field" rows={2} value={form.info} maxLength={400} onChange={(e) => setForm((s) => ({ ...s, info: e.target.value }))} placeholder="Ex.: 15 anos de Omega" />
                   </label>
+                  <label className="cer-label">
+                    Frases no telão <span className="cer-opt">(uma por linha; aparecem uma a cada clique)</span>
+                    <textarea className="cer-field" rows={4} value={form.frasesTxt} onChange={(e) => setForm((s) => ({ ...s, frasesTxt: e.target.value }))} placeholder={'Quem já ajudou um colega?\nQuem já ensinou algo novo?'} />
+                  </label>
+                  <label className="cer-label">
+                    Vídeo <span className="cer-opt">(opcional: caminho ou link .mp4)</span>
+                    <input className="cer-field" value={form.video} maxLength={400} onChange={(e) => setForm((s) => ({ ...s, video: e.target.value }))} placeholder="/cerimonia/retrospectiva.mp4" />
+                  </label>
+                  <div className="flex flex-wrap gap-2">
+                    <button type="button" className="cer-btn cer-btn-ghost !py-2" onClick={() => escolher(null)} disabled={lendo}>
+                      {lendo ? <Loader2 className="h-5 w-5 animate-spin" /> : <ImagePlus className="h-5 w-5" />}
+                      {form.foto ? 'Trocar foto' : 'Enviar foto (opcional)'}
+                    </button>
+                    {form.foto && (
+                      <button type="button" className="cer-btn cer-btn-ghost !py-2" onClick={() => setForm((s) => ({ ...s, foto: null, fotoX: 50, fotoY: 50, fotoZoom: 1 }))}>Remover foto</button>
+                    )}
+                  </div>
+                  <p className="cer-sub text-xs">Sem foto, a tela da fase mostra só o letreiro e as informações. O vídeo fica na pasta client/public/cerimonia/ (ou use um link direto).</p>
+                </>
+              ) : (
+                <>
+                  <label className="cer-label">
+                    Descrição da categoria <span className="cer-opt">(aparece resumida na tela de suspense)</span>
+                    <textarea className="cer-field" rows={2} value={form.descricao} maxLength={700} onChange={(e) => setForm((s) => ({ ...s, descricao: e.target.value }))} placeholder="Esta categoria reconhece…" />
+                  </label>
+                  <div className="flex flex-col gap-3">
+                    <p className="cer-label">Homenageado(s) <span className="cer-opt">(deixe sem nome para ficar PENDENTE; todos aparecem juntos na revelação)</span></p>
+                    {form.homenageados.map((h, i) => (
+                      <div key={i} className="cer-row cer-row-rec !items-start">
+                        <div className="flex flex-col items-center gap-2">
+                          <Enquadrador
+                            form={{ tipo: 'RECONHECIMENTO', foto: h.foto, premiado: h.nome, fotoX: h.x, fotoY: h.y, fotoZoom: h.zoom }}
+                            setForm={(fn) => setHom(i, (cur) => { const r = fn({ tipo: 'RECONHECIMENTO', foto: cur.foto, premiado: cur.nome, fotoX: cur.x, fotoY: cur.y, fotoZoom: cur.zoom }); return { ...cur, foto: r.foto, x: r.fotoX, y: r.fotoY, zoom: r.fotoZoom }; })}
+                          />
+                          <div className="flex gap-2">
+                            <button type="button" className="cer-btn cer-btn-ghost !px-3 !py-1.5 text-sm" onClick={() => escolher(i)} disabled={lendo}>
+                              <ImagePlus className="h-4 w-4" /> {h.foto ? 'Trocar' : 'Foto'}
+                            </button>
+                            {h.foto && <button type="button" className="cer-btn cer-btn-ghost !px-3 !py-1.5 text-sm" onClick={() => setHom(i, (cur) => ({ ...cur, foto: null, x: 50, y: 50, zoom: 1 }))}>Remover</button>}
+                          </div>
+                        </div>
+                        <label className="cer-label min-w-[12rem] flex-1">
+                          Nome do homenageado {i + 1}
+                          <input className="cer-field" value={h.nome} maxLength={160} onChange={(e) => setHom(i, (cur) => ({ ...cur, nome: e.target.value }))} placeholder="Nome completo" />
+                        </label>
+                        {form.homenageados.length > 1 && (
+                          <button type="button" className="cer-icon-btn cer-perigo" aria-label="Remover homenageado" title="Remover homenageado" onClick={() => setForm((s) => ({ ...s, homenageados: s.homenageados.filter((_, k) => k !== i) }))}><Trash2 className="h-4 w-4" /><span>Remover</span></button>
+                        )}
+                      </div>
+                    ))}
+                    {form.homenageados.length < 6 && (
+                      <button type="button" className="cer-btn cer-btn-ghost !py-2 self-start" onClick={() => setForm((s) => ({ ...s, homenageados: [...s.homenageados, { ...HOM_VAZIO }] }))}>
+                        <Plus className="h-5 w-5" /> Adicionar outro homenageado
+                      </button>
+                    )}
+                  </div>
                 </>
               )}
-              <div className="flex flex-wrap gap-2">
-                <input ref={arquivo} type="file" accept="image/*" className="hidden" onChange={escolherFoto} />
-                <button type="button" className="cer-btn cer-btn-ghost !py-2" onClick={() => arquivo.current?.click()} disabled={lendo}>
-                  {lendo ? <Loader2 className="h-5 w-5 animate-spin" /> : <ImagePlus className="h-5 w-5" />}
-                  {form.foto ? 'Trocar foto' : fase ? 'Enviar foto (opcional)' : 'Enviar foto'}
-                </button>
-                {form.foto && (
-                  <button type="button" className="cer-btn cer-btn-ghost !py-2" onClick={() => setForm((s) => ({ ...s, foto: null, fotoX: 50, fotoY: 50, fotoZoom: 1 }))}>
-                    Remover foto
-                  </button>
-                )}
-              </div>
-              <p className="cer-sub text-xs">
-                A foto é reduzida automaticamente.{' '}
-                {fase ? 'Sem foto, a tela da fase mostra só o letreiro e as informações.' : 'Sem foto, a cerimônia mostra um avatar com as iniciais.'}
-              </p>
+              <label className="cer-label">
+                Fala do mestre de cerimônias <span className="cer-opt">(privada: só no modo apresentador, nunca no telão; use [colchetes] para marcações de cena)</span>
+                <textarea className="cer-field" rows={6} value={form.fala} maxLength={9000} onChange={(e) => setForm((s) => ({ ...s, fala: e.target.value }))} />
+              </label>
+              <label className="cer-label">
+                Aviso interno <span className="cer-opt">(só aqui no organizador)</span>
+                <input className="cer-field" value={form.aviso} maxLength={500} onChange={(e) => setForm((s) => ({ ...s, aviso: e.target.value }))} placeholder="Ex.: confirmar a grafia do nome" />
+              </label>
             </div>
-            <Enquadrador form={form} setForm={setForm} />
+            {fase && <Enquadrador form={form} setForm={setForm} />}
           </div>
           {erro && <Erro>{erro}</Erro>}
           <div className="flex gap-3">
@@ -383,15 +439,30 @@ export default function CerimoniaTab() {
                   </div>
                 )
               ) : (
-                <div className="cer-thumb h-14 w-14 rounded-full" style={{ '--foto': '56px' }}>
-                  <Foto foto={it.foto} nome={it.premiado} x={it.fotoX} y={it.fotoY} zoom={it.fotoZoom} />
+                <div className="flex -space-x-3">
+                  {(it.homenageados.length ? it.homenageados : [{ nome: '' }]).slice(0, 3).map((h, k) => (
+                    <div key={k} className="cer-thumb h-14 w-14 rounded-full" style={{ '--foto': '56px' }}>
+                      <Foto foto={h.foto} nome={h.nome} x={h.x} y={h.y} zoom={h.zoom} />
+                    </div>
+                  ))}
                 </div>
               )}
               <div className="min-w-[10rem] flex-1">
-                <p className={`truncate ${ehFase ? 'text-base font-bold' : 'text-xs font-bold uppercase tracking-wider'}`} style={{ color: ehFase ? '#fff' : 'var(--cer-mute)' }}>{it.categoria}</p>
+                <p className={`flex flex-wrap items-center gap-2 truncate ${ehFase ? 'text-base font-bold' : 'text-xs font-bold uppercase tracking-wider'}`} style={{ color: ehFase ? '#fff' : 'var(--cer-mute)' }}>
+                  <span className="truncate">{it.categoria}</span>
+                  {it.horario && <span className="cer-pill"><Clock className="h-3 w-3" />{it.horario}</span>}
+                  {it.pendente && <span className="cer-pill cer-pill-off">Pendente</span>}
+                  {(it.frases || []).length > 0 && <span className="cer-pill">{it.frases.length} frases</span>}
+                  {it.video && <span className="cer-pill">Vídeo</span>}
+                </p>
                 {(it.premiado || it.cargo) && (
                   <p className={`truncate ${ehFase ? 'text-sm' : 'font-semibold'}`} style={{ color: ehFase ? 'var(--cer-mute)' : '#fff' }}>
                     {it.premiado}{it.premiado && it.cargo ? ' · ' : ''}{it.cargo}
+                  </p>
+                )}
+                {it.aviso && (
+                  <p className="mt-0.5 flex items-start gap-1 text-xs" style={{ color: '#ffd2b8' }}>
+                    <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" /><span>{it.aviso}</span>
                   </p>
                 )}
               </div>

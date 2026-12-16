@@ -1,0 +1,608 @@
+{
+  "config": {
+    "aberturaAuto": false,
+    "encerramentoAuto": false
+  },
+  "itens": [
+    {
+      "chave": "rot-01",
+      "tipo": "FASE",
+      "categoria": "Recepção e Café da Manhã",
+      "fala": "Bom dia, pessoal!\nSejam todos muito bem-vindos à nossa Manhã de Reconhecimento Ômega Service 2026!\nPara começarmos este momento especial, convidamos todos os colaboradores a se direcionarem ao espaço preparado para o nosso café da manhã.\nSintam-se à vontade para aproveitar esse momento, conversar com os colegas e compartilhar essa manhã de integração e celebração.\nHoje é um dia para reconhecer pessoas, valorizar histórias, celebrar conquistas e destacar aqueles que fazem a diferença no dia a dia da nossa empresa.\nAproveitem o café da manhã! Em instantes daremos início à nossa programação oficial.\n[PAUSA PARA O CAFÉ DA MANHÃ E ORGANIZAÇÃO DOS PARTICIPANTES]",
+      "horario": "08h00",
+      "premiado": "",
+      "cargo": "",
+      "frases": [],
+      "video": "",
+      "descricao": "",
+      "homenageados": [],
+      "aviso": "",
+      "info": ""
+    },
+    {
+      "chave": "rot-02",
+      "tipo": "FASE",
+      "categoria": "Abertura Oficial",
+      "fala": "Senhoras e senhores, bom dia!\nCom muita alegria, damos início à nossa Manhã de Reconhecimento Ômega Service 2026.\nEste encontro foi preparado especialmente para valorizar os profissionais que, com dedicação, compromisso, responsabilidade e competência, contribuem diariamente para os resultados da nossa empresa.\nMais do que entregar certificados, estamos aqui para reconhecer atitudes, trajetórias, iniciativas e pessoas que fazem a diferença.\nCada colaborador homenageado representa uma história de dedicação e uma contribuição importante para o crescimento da Ômega Service.\nQue este momento seja de orgulho para quem recebe o reconhecimento e também de inspiração para todos nós.\nSejam todos muito bem-vindos!",
+      "horario": "08h30",
+      "premiado": "",
+      "cargo": "",
+      "frases": [],
+      "video": "",
+      "descricao": "",
+      "homenageados": [],
+      "aviso": "",
+      "info": ""
+    },
+    {
+      "chave": "rot-03",
+      "tipo": "FASE",
+      "categoria": "Palavra do Gestor",
+      "fala": "Para dar continuidade à nossa programação, convidamos para fazer uso da palavra o representante da Ômega Service, nosso gestor:\nSr. DENILSON\n[PAUSA PARA PRONUNCIAMENTO]\nAgradecemos pelas palavras.",
+      "premiado": "Denilson",
+      "cargo": "Ômega Service",
+      "horario": "",
+      "frases": [],
+      "video": "",
+      "descricao": "",
+      "homenageados": [],
+      "aviso": "",
+      "info": ""
+    },
+    {
+      "chave": "rot-04",
+      "tipo": "FASE",
+      "categoria": "Palavra da Vale",
+      "fala": "Neste momento, convidamos o representante da Vale:\nSr.(a) JAILSON / MÁRCIO\n[PAUSA PARA PRONUNCIAMENTO]\nAgradecemos pela participação e pelas importantes palavras.",
+      "premiado": "Jailson / Márcio",
+      "cargo": "Vale",
+      "aviso": "Jailson / Márcio: a confirmar quem fará a palavra da Vale.",
+      "horario": "",
+      "frases": [],
+      "video": "",
+      "descricao": "",
+      "homenageados": [],
+      "info": ""
+    },
+    {
+      "chave": "rot-05",
+      "tipo": "FASE",
+      "categoria": "Retrospectiva: Nossa Trajetória",
+      "fala": "Toda conquista tem uma história. E toda história é construída por pessoas.\nAo longo da nossa caminhada, enfrentamos desafios, alcançamos resultados, desenvolvemos soluções e fortalecemos o nosso compromisso com a excelência operacional.\nConvidamos todos a acompanharem nossa retrospectiva, relembrando momentos, conquistas e ações que marcaram a trajetória da Ômega Service.\n[EXIBIÇÃO DA RETROSPECTIVA]",
+      "aviso": "Vídeo da retrospectiva ainda não informado: preencha o campo Vídeo com o caminho do arquivo (ex.: /cerimonia/retrospectiva.mp4).",
+      "premiado": "",
+      "cargo": "",
+      "horario": "",
+      "frases": [],
+      "video": "",
+      "descricao": "",
+      "homenageados": [],
+      "info": ""
+    },
+    {
+      "chave": "rot-06",
+      "tipo": "FASE",
+      "categoria": "Quem se Identifica, Levanta a Mão!",
+      "fala": "Agora que já relembramos nossa caminhada, vamos deixar a formalidade um pouquinho de lado!\nAfinal, reconhecimento também combina com alegria, interação e boas risadas.\nVamos começar com uma brincadeira rápida: QUEM SE IDENTIFICA, LEVANTA A MÃO!\nVou fazer algumas perguntas e quem se identificar levanta a mão.\nQuem aqui já precisou resolver um problema de última hora?\nQuem já ajudou um colega mesmo não sendo sua responsabilidade direta?\nQuem já ensinou alguma coisa nova para outro colaborador?\nQuem já precisou se reinventar para dar conta de um desafio?\nQuem tem orgulho de fazer parte da equipe Ômega?\nMuito bem! Pelo visto, temos muitas histórias para contar!\nE é justamente isso que faz uma equipe ser forte: pessoas que colaboram, aprendem e crescem juntas.",
+      "frases": [
+        "Quem aqui já precisou resolver um problema de última hora?",
+        "Quem já ajudou um colega mesmo não sendo sua responsabilidade direta?",
+        "Quem já ensinou alguma coisa nova para outro colaborador?",
+        "Quem já precisou se reinventar para dar conta de um desafio?",
+        "Quem tem orgulho de fazer parte da equipe Ômega?"
+      ],
+      "premiado": "",
+      "cargo": "",
+      "horario": "",
+      "video": "",
+      "descricao": "",
+      "homenageados": [],
+      "aviso": "",
+      "info": ""
+    },
+    {
+      "chave": "rot-07",
+      "tipo": "FASE",
+      "categoria": "Reconhecimento dos Colaboradores",
+      "fala": "Chegamos a um dos momentos mais importantes da nossa programação: o reconhecimento dos nossos colaboradores.\nCada categoria representa uma contribuição especial para a empresa. São profissionais que se destacam pelo comprometimento, iniciativa, responsabilidade, conhecimento técnico e dedicação.\nPedimos que os homenageados, ao ouvirem seus nomes, se dirijam à frente para receber o certificado.\nApós cada chamada, teremos um momento para entrega, registro fotográfico e aplausos.",
+      "premiado": "",
+      "cargo": "",
+      "horario": "",
+      "frases": [],
+      "video": "",
+      "descricao": "",
+      "homenageados": [],
+      "aviso": "",
+      "info": ""
+    },
+    {
+      "chave": "rot-08",
+      "tipo": "RECONHECIMENTO",
+      "categoria": "N3 + Inspeção",
+      "descricao": "Esta categoria reconhece os profissionais que contribuem diretamente para o acompanhamento das atividades, fiscalização, controle e garantia de que os serviços sejam executados conforme os padrões e procedimentos estabelecidos.",
+      "fala": "Esta categoria reconhece os profissionais que contribuem diretamente para o acompanhamento das atividades, fiscalização, controle e garantia de que os serviços sejam executados conforme os padrões e procedimentos estabelecidos.\nO compromisso com a segurança, a qualidade e a excelência faz desses profissionais peças importantes para o bom andamento das operações.\nHomenageado(a): MANOEL THIAGO DA SILVA\n[CHAMADA – ENTREGA DO CERTIFICADO – FOTO]",
+      "homenageados": [
+        {
+          "nome": "Manoel Thiago da Silva"
+        }
+      ],
+      "aviso": "",
+      "premiado": "",
+      "cargo": "",
+      "horario": "",
+      "frases": [],
+      "video": "",
+      "info": ""
+    },
+    {
+      "chave": "rot-09",
+      "tipo": "RECONHECIMENTO",
+      "categoria": "5S",
+      "descricao": "Reconhecemos aqui os profissionais que demonstram compromisso com a organização, limpeza, disciplina e melhoria contínua do ambiente de trabalho.",
+      "fala": "Reconhecemos aqui os profissionais que demonstram compromisso com a organização, limpeza, disciplina e melhoria contínua do ambiente de trabalho.\nSão pessoas que compreendem que pequenas atitudes fazem grandes diferenças e que um ambiente organizado contribui diretamente para a produtividade e a segurança.\nHomenageado(a): JOÃO COMES DE SOUSA\n[CHAMADA – ENTREGA DO CERTIFICADO – FOTO]",
+      "homenageados": [
+        {
+          "nome": "João Comes de Sousa"
+        }
+      ],
+      "aviso": "Confirmar a grafia do nome: João Comes de Sousa.",
+      "premiado": "",
+      "cargo": "",
+      "horario": "",
+      "frases": [],
+      "video": "",
+      "info": ""
+    },
+    {
+      "chave": "rot-10",
+      "tipo": "RECONHECIMENTO",
+      "categoria": "Kaizen",
+      "descricao": "Esta categoria destaca a iniciativa de inovação e melhoria contínua.",
+      "fala": "Esta categoria destaca a iniciativa de inovação e melhoria contínua.\nReconhece profissionais que apresentam novas ideias, identificam oportunidades e contribuem para transformar processos, buscando soluções mais eficientes e melhores resultados.\nHomenageado(a): __________________________________\n[CHAMADA – ENTREGA DO CERTIFICADO – FOTO]",
+      "homenageados": [],
+      "aviso": "Pendente: homenageado ainda não definido. O item não aparece no telão até receber o nome.",
+      "premiado": "",
+      "cargo": "",
+      "horario": "",
+      "frases": [],
+      "video": "",
+      "info": ""
+    },
+    {
+      "chave": "rot-11",
+      "tipo": "RECONHECIMENTO",
+      "categoria": "Líder Operacional",
+      "descricao": "Esta homenagem reconhece a liderança que está presente no dia a dia das operações, orientando equipes, acompanhando atividades e contribuindo para que os objetivos sejam alcançados.",
+      "fala": "Esta homenagem reconhece a liderança que está presente no dia a dia das operações, orientando equipes, acompanhando atividades e contribuindo para que os objetivos sejam alcançados.\nUm profissional que demonstra compromisso, capacidade de decisão e responsabilidade com os resultados.\nHomenageado(a): THASSIO ALMEIDA NOGUEIRA\n[CHAMADA – ENTREGA DO CERTIFICADO – FOTO]",
+      "homenageados": [
+        {
+          "nome": "Thassio Almeida Nogueira"
+        }
+      ],
+      "aviso": "",
+      "premiado": "",
+      "cargo": "",
+      "horario": "",
+      "frases": [],
+      "video": "",
+      "info": ""
+    },
+    {
+      "chave": "rot-12",
+      "tipo": "RECONHECIMENTO",
+      "categoria": "Agente de Transformação",
+      "descricao": "Esta categoria reconhece o profissional que demonstra versatilidade, capacidade de adaptação e disposição para assumir novos desafios e responsabilidades.",
+      "fala": "Esta categoria reconhece o profissional que demonstra versatilidade, capacidade de adaptação e disposição para assumir novos desafios e responsabilidades.\nÉ aquele colaborador que não se limita a uma única função, que aprende, se reinventa e contribui com excelência em diferentes atividades, demonstrando iniciativa e compromisso com as necessidades da operação.\nHomenageado(a): GEOVANE RIBEIRO\n[CHAMADA – ENTREGA DO CERTIFICADO – FOTO]",
+      "homenageados": [
+        {
+          "nome": "Geovane Ribeiro"
+        }
+      ],
+      "aviso": "",
+      "premiado": "",
+      "cargo": "",
+      "horario": "",
+      "frases": [],
+      "video": "",
+      "info": ""
+    },
+    {
+      "chave": "rot-13",
+      "tipo": "RECONHECIMENTO",
+      "categoria": "Mulher Destaque da Operação",
+      "descricao": "Esta homenagem celebra a força, a competência e a determinação feminina no ambiente operacional.",
+      "fala": "Esta homenagem celebra a força, a competência e a determinação feminina no ambiente operacional.\nReconhece uma profissional que construiu sua trajetória com dedicação, superação e competência, conquistando seu espaço e inspirando outras mulheres a acreditarem em seu potencial.\nHomenageada:  LEUDILAURA GOMES\n[CHAMADA – ENTREGA DO CERTIFICADO – FOTO]",
+      "homenageados": [
+        {
+          "nome": "Leudilaura Gomes"
+        }
+      ],
+      "aviso": "",
+      "premiado": "",
+      "cargo": "",
+      "horario": "",
+      "frases": [],
+      "video": "",
+      "info": ""
+    },
+    {
+      "chave": "rot-14",
+      "tipo": "FASE",
+      "categoria": "Transporte",
+      "fala": "O transporte é uma atividade essencial para o funcionamento das operações. Nesta categoria, vamos reconhecer os profissionais que, com responsabilidade, habilidade técnica e compromisso com a segurança, garantem a movimentação de pessoas, equipamentos e materiais.\nNesta edição, os reconhecimentos serão realizados separadamente, valorizando cada função.",
+      "premiado": "",
+      "cargo": "",
+      "horario": "",
+      "frases": [],
+      "video": "",
+      "descricao": "",
+      "homenageados": [],
+      "aviso": "",
+      "info": ""
+    },
+    {
+      "chave": "rot-15",
+      "tipo": "RECONHECIMENTO",
+      "categoria": "Operador de Veículos Pesados",
+      "descricao": "Reconhecemos o profissional responsável pela condução de veículos pesados e caminhões, demonstrando habilidade, prudência, responsabilidade e compromisso com a segurança no transporte.",
+      "fala": "Reconhecemos o profissional responsável pela condução de veículos pesados e caminhões, demonstrando habilidade, prudência, responsabilidade e compromisso com a segurança no transporte.\nHomenageado: EUDES GOMES\n[CHAMADA – ENTREGA DO CERTIFICADO – FOTO]",
+      "homenageados": [
+        {
+          "nome": "Eudes Gomes"
+        }
+      ],
+      "aviso": "",
+      "premiado": "",
+      "cargo": "",
+      "horario": "",
+      "frases": [],
+      "video": "",
+      "info": ""
+    },
+    {
+      "chave": "rot-16",
+      "tipo": "RECONHECIMENTO",
+      "categoria": "Motorista de Veículos Leves",
+      "descricao": "Esta homenagem reconhece o profissional responsável pela condução de veículos leves, destacando sua responsabilidade, prudência, compromisso com a segurança e apoio às demandas da operação.",
+      "fala": "Esta homenagem reconhece o profissional responsável pela condução de veículos leves, destacando sua responsabilidade, prudência, compromisso com a segurança e apoio às demandas da operação.\nHomenageado: __________________________________\n[CHAMADA – ENTREGA DO CERTIFICADO – FOTO]",
+      "homenageados": [],
+      "aviso": "Pendente: homenageado ainda não definido. O item não aparece no telão até receber o nome.",
+      "premiado": "",
+      "cargo": "",
+      "horario": "",
+      "frases": [],
+      "video": "",
+      "info": ""
+    },
+    {
+      "chave": "rot-17",
+      "tipo": "RECONHECIMENTO",
+      "categoria": "Motorista de Ônibus",
+      "descricao": "Reconhecemos o profissional que desempenha um papel fundamental no transporte de colaboradores, conduzindo pessoas com responsabilidade, atenção, respeito e compromisso com a segurança de todos.",
+      "fala": "Reconhecemos o profissional que desempenha um papel fundamental no transporte de colaboradores, conduzindo pessoas com responsabilidade, atenção, respeito e compromisso com a segurança de todos.\nHomenageado: __________________________________\n[CHAMADA – ENTREGA DO CERTIFICADO – FOTO]",
+      "homenageados": [],
+      "aviso": "Pendente: homenageado ainda não definido. O item não aparece no telão até receber o nome.",
+      "premiado": "",
+      "cargo": "",
+      "horario": "",
+      "frases": [],
+      "video": "",
+      "info": ""
+    },
+    {
+      "chave": "rot-18",
+      "tipo": "RECONHECIMENTO",
+      "categoria": "Planejamento",
+      "descricao": "Esta categoria reconhece o profissional que contribui para a organização, programação e acompanhamento das atividades, demonstrando capacidade de análise, visão estratégica e comprometimento com os prazos e resultados.",
+      "fala": "Esta categoria reconhece o profissional que contribui para a organização, programação e acompanhamento das atividades, demonstrando capacidade de análise, visão estratégica e comprometimento com os prazos e resultados.\nHomenageado(a): INAIA FEITOSA\n[CHAMADA – ENTREGA DO CERTIFICADO – FOTO]",
+      "homenageados": [
+        {
+          "nome": "Inaia Feitosa"
+        }
+      ],
+      "aviso": "",
+      "premiado": "",
+      "cargo": "",
+      "horario": "",
+      "frases": [],
+      "video": "",
+      "info": ""
+    },
+    {
+      "chave": "rot-19",
+      "tipo": "RECONHECIMENTO",
+      "categoria": "SSMA",
+      "descricao": "Reconhecemos o profissional que demonstra compromisso com a saúde, segurança e meio ambiente, contribuindo para a prevenção de riscos, conscientização das equipes e fortalecimento de uma cultura de trabalho seguro.",
+      "fala": "Reconhecemos o profissional que demonstra compromisso com a saúde, segurança e meio ambiente, contribuindo para a prevenção de riscos, conscientização das equipes e fortalecimento de uma cultura de trabalho seguro.\nHomenageado(a): LARISSA COSTA\n[CHAMADA – ENTREGA DO CERTIFICADO – FOTO]",
+      "homenageados": [
+        {
+          "nome": "Larissa Costa"
+        }
+      ],
+      "aviso": "",
+      "premiado": "",
+      "cargo": "",
+      "horario": "",
+      "frases": [],
+      "video": "",
+      "info": ""
+    },
+    {
+      "chave": "rot-20",
+      "tipo": "RECONHECIMENTO",
+      "categoria": "Administrativo",
+      "descricao": "Esta homenagem reconhece o profissional que contribui para o funcionamento dos processos administrativos, demonstrando organização, responsabilidade, dedicação e eficiência no atendimento às demandas da empresa.",
+      "fala": "Esta homenagem reconhece o profissional que contribui para o funcionamento dos processos administrativos, demonstrando organização, responsabilidade, dedicação e eficiência no atendimento às demandas da empresa.\nHomenageado(a): ELAINE RAMOS\n[CHAMADA – ENTREGA DO CERTIFICADO – FOTO]",
+      "homenageados": [
+        {
+          "nome": "Elaine Ramos"
+        }
+      ],
+      "aviso": "",
+      "premiado": "",
+      "cargo": "",
+      "horario": "",
+      "frases": [],
+      "video": "",
+      "info": ""
+    },
+    {
+      "chave": "rot-21",
+      "tipo": "RECONHECIMENTO",
+      "categoria": "Qualidade",
+      "descricao": "Esta categoria destaca o profissional que atua com atenção aos padrões, procedimentos e melhorias, contribuindo para a excelência na execução dos serviços e para a satisfação dos clientes.",
+      "fala": "Esta categoria destaca o profissional que atua com atenção aos padrões, procedimentos e melhorias, contribuindo para a excelência na execução dos serviços e para a satisfação dos clientes.\nHomenageado(a):\n[CHAMADA – ENTREGA DO CERTIFICADO – FOTO]",
+      "homenageados": [],
+      "aviso": "Pendente: homenageado ainda não definido. O item não aparece no telão até receber o nome.",
+      "premiado": "",
+      "cargo": "",
+      "horario": "",
+      "frases": [],
+      "video": "",
+      "info": ""
+    },
+    {
+      "chave": "rot-22",
+      "tipo": "RECONHECIMENTO",
+      "categoria": "VPS",
+      "descricao": "Reconhecemos o profissional que contribui para a aplicação e fortalecimento dos valores e práticas VPS, buscando eficiência, padronização, melhoria dos processos e excelência operacional.",
+      "fala": "Reconhecemos o profissional que contribui para a aplicação e fortalecimento dos valores e práticas VPS, buscando eficiência, padronização, melhoria dos processos e excelência operacional.\nHomenageado(a): RODRIGO DIAS\n[CHAMADA – ENTREGA DO CERTIFICADO – FOTO]",
+      "homenageados": [
+        {
+          "nome": "Rodrigo Dias"
+        }
+      ],
+      "aviso": "",
+      "premiado": "",
+      "cargo": "",
+      "horario": "",
+      "frases": [],
+      "video": "",
+      "info": ""
+    },
+    {
+      "chave": "rot-23",
+      "tipo": "RECONHECIMENTO",
+      "categoria": "Cuidado que Transforma",
+      "descricao": "Esta homenagem destaca atitudes de cuidado, empatia, respeito e atenção às pessoas.",
+      "fala": "Esta homenagem destaca atitudes de cuidado, empatia, respeito e atenção às pessoas.\nReconhece o profissional que entende que cuidar também é transformar, contribuindo para um ambiente de trabalho mais humano, acolhedor e colaborativo.\nHomenageado(a): _JERUSA VIANA E VANESSA DE JESUS\n[CHAMADA – ENTREGA DO CERTIFICADO – FOTO]",
+      "homenageados": [
+        {
+          "nome": "Jerusa Viana"
+        },
+        {
+          "nome": "Vanessa de Jesus"
+        }
+      ],
+      "aviso": "",
+      "premiado": "",
+      "cargo": "",
+      "horario": "",
+      "frases": [],
+      "video": "",
+      "info": ""
+    },
+    {
+      "chave": "rot-24",
+      "tipo": "RECONHECIMENTO",
+      "categoria": "Técnico de Materiais",
+      "descricao": "Reconhecemos o profissional que demonstra conhecimento técnico, organização e responsabilidade no controle e acompanhamento dos materiais, contribuindo para o abastecimento e continuidade das atividades operacionais.",
+      "fala": "Reconhecemos o profissional que demonstra conhecimento técnico, organização e responsabilidade no controle e acompanhamento dos materiais, contribuindo para o abastecimento e continuidade das atividades operacionais.\nHomenageado(a): FRANCISCO MARCOS\n[CHAMADA – ENTREGA DO CERTIFICADO – FOTO]",
+      "homenageados": [
+        {
+          "nome": "Francisco Marcos"
+        }
+      ],
+      "aviso": "",
+      "premiado": "",
+      "cargo": "",
+      "horario": "",
+      "frases": [],
+      "video": "",
+      "info": ""
+    },
+    {
+      "chave": "rot-25",
+      "tipo": "RECONHECIMENTO",
+      "categoria": "Medição",
+      "descricao": "Esta categoria reconhece o profissional que atua com precisão, responsabilidade e atenção aos detalhes nos processos de medição e acompanhamento dos serviços executados, contribuindo para a confiabilidade das informações e dos resultados.",
+      "fala": "Esta categoria reconhece o profissional que atua com precisão, responsabilidade e atenção aos detalhes nos processos de medição e acompanhamento dos serviços executados, contribuindo para a confiabilidade das informações e dos resultados.\nHomenageado(a): ELIAS NUNES\n[CHAMADA – ENTREGA DO CERTIFICADO – FOTO]",
+      "homenageados": [
+        {
+          "nome": "Elias Nunes"
+        }
+      ],
+      "aviso": "",
+      "premiado": "",
+      "cargo": "",
+      "horario": "",
+      "frases": [],
+      "video": "",
+      "info": ""
+    },
+    {
+      "chave": "rot-26",
+      "tipo": "RECONHECIMENTO",
+      "categoria": "BI",
+      "descricao": "Reconhecemos o profissional que transforma dados em informações estratégicas, contribuindo para a análise de indicadores, acompanhamento de resultados e tomada de decisões mais assertivas.",
+      "fala": "Reconhecemos o profissional que transforma dados em informações estratégicas, contribuindo para a análise de indicadores, acompanhamento de resultados e tomada de decisões mais assertivas.\nHomenageado(a): WELIGER DE BRITO\n[CHAMADA – ENTREGA DO CERTIFICADO – FOTO]",
+      "homenageados": [
+        {
+          "nome": "Weliger de Brito"
+        }
+      ],
+      "aviso": "",
+      "premiado": "",
+      "cargo": "",
+      "horario": "",
+      "frases": [],
+      "video": "",
+      "info": ""
+    },
+    {
+      "chave": "rot-27",
+      "tipo": "RECONHECIMENTO",
+      "categoria": "Almoxarife",
+      "descricao": "Esta homenagem reconhece o profissional responsável pela organização, controle e movimentação de materiais, demonstrando comprometimento, atenção e responsabilidade para garantir que os recursos estejam disponíveis às equipes.",
+      "fala": "Esta homenagem reconhece o profissional responsável pela organização, controle e movimentação de materiais, demonstrando comprometimento, atenção e responsabilidade para garantir que os recursos estejam disponíveis às equipes.\nHomenageado(a): DANILO ALVES\n[CHAMADA – ENTREGA DO CERTIFICADO – FOTO]",
+      "homenageados": [
+        {
+          "nome": "Danilo Alves"
+        }
+      ],
+      "aviso": "",
+      "premiado": "",
+      "cargo": "",
+      "horario": "",
+      "frases": [],
+      "video": "",
+      "info": ""
+    },
+    {
+      "chave": "rot-28",
+      "tipo": "FASE",
+      "categoria": "Homenagens Especiais do Gestor",
+      "fala": "Além dos reconhecimentos previstos nas categorias, este momento também será dedicado a homenagens especiais escolhidas pela gestão da Ômega Service.\nSão histórias e trajetórias que merecem ser destacadas, por representarem dedicação, crescimento profissional, superação e contribuição para a empresa.\nConvidamos o nosso gestor, Sr. ______________________________, para conduzir este momento especial e realizar as homenagens.\n[ESPAÇO PARA AS HOMENAGENS PARTICULARES DO GESTOR]\n[CHAMADAS INDIVIDUAIS – ENTREGA – FOTOS]\nAgradecemos ao nosso gestor por esse momento de valorização e reconhecimento.",
+      "aviso": "O nome do gestor que conduz as homenagens está em branco no cerimonial: confirmar.",
+      "premiado": "",
+      "cargo": "",
+      "horario": "",
+      "frases": [],
+      "video": "",
+      "descricao": "",
+      "homenageados": [],
+      "info": ""
+    },
+    {
+      "chave": "rot-29",
+      "tipo": "FASE",
+      "categoria": "Complete a Frase",
+      "fala": "Depois de tantas homenagens, vamos continuar celebrando!\nAgora queremos testar a criatividade e o bom humor da nossa equipe.\nA brincadeira é simples: vamos iniciar algumas frases e vocês completam da maneira mais espontânea possível.\nTrabalhar em equipe é...\nUm bom profissional nunca deixa de...\nNa Ômega, o que não pode faltar é...\nSe eu pudesse dar um conselho para meu colega, seria...\nUm dia de trabalho perfeito começa com...\nVamos ver quem tem a resposta mais criativa!\n[INTERAÇÃO COM OS PARTICIPANTES]",
+      "frases": [
+        "Trabalhar em equipe é...",
+        "Um bom profissional nunca deixa de...",
+        "Na Ômega, o que não pode faltar é...",
+        "Se eu pudesse dar um conselho para meu colega, seria...",
+        "Um dia de trabalho perfeito começa com..."
+      ],
+      "premiado": "",
+      "cargo": "",
+      "horario": "",
+      "video": "",
+      "descricao": "",
+      "homenageados": [],
+      "aviso": "",
+      "info": ""
+    },
+    {
+      "chave": "rot-30",
+      "tipo": "FASE",
+      "categoria": "Aplaudômetro: Nossa Equipe Merece!",
+      "fala": "Agora chegou a hora de medir a energia dessa equipe!\nVamos fazer uma disputa saudável de aplausos.\nPrimeiro, uma salva de palmas para todos os colaboradores da Ômega Service!\nAgora, uma salva de palmas para as equipes operacionais!\nUma salva de palmas para as equipes administrativas!\nE, por fim, uma salva de palmas para todos que fazem parte dessa história!\nPorque reconhecimento não se resume a uma categoria. Todos têm sua importância na construção dos nossos resultados!",
+      "premiado": "",
+      "cargo": "",
+      "horario": "",
+      "frases": [],
+      "video": "",
+      "descricao": "",
+      "homenageados": [],
+      "aviso": "",
+      "info": ""
+    },
+    {
+      "chave": "rot-31",
+      "tipo": "FASE",
+      "categoria": "Sorteio de Brindes",
+      "fala": "E agora chegou um momento que muita gente gosta: o nosso sorteio de brindes!\nÉ hora de testar a sorte e descobrir quem vai levar uma lembrança especial para casa.\nPedimos que todos fiquem atentos aos números e nomes sorteados.\nBoa sorte a todos!\n[REALIZAÇÃO DO SORTEIO E ENTREGA DOS BRINDES]",
+      "premiado": "",
+      "cargo": "",
+      "horario": "",
+      "frases": [],
+      "video": "",
+      "descricao": "",
+      "homenageados": [],
+      "aviso": "",
+      "info": ""
+    },
+    {
+      "chave": "rot-32",
+      "tipo": "FASE",
+      "categoria": "Desafio da Dança",
+      "fala": "E porque ninguém é de ferro, vamos colocar um pouco de música nessa manhã!\nConvidamos os participantes para o nosso desafio da dança.\nNão precisa ser profissional, não precisa ter coreografia ensaiada. O importante é participar, se divertir e aproveitar esse momento!\nVamos ver quem tem ritmo e disposição!\n[REALIZAÇÃO DA DINÂMICA]",
+      "premiado": "",
+      "cargo": "",
+      "horario": "",
+      "frases": [],
+      "video": "",
+      "descricao": "",
+      "homenageados": [],
+      "aviso": "",
+      "info": ""
+    },
+    {
+      "chave": "rot-33",
+      "tipo": "FASE",
+      "categoria": "Complete a Música",
+      "fala": "Para continuar nossa diversão, vamos de mais uma brincadeira!\nA dinâmica é simples: vamos tocar um trecho de uma música e interromper. Quem souber a continuação deverá completar!\nVale cantar, improvisar e, principalmente, entrar na brincadeira!\n[REALIZAÇÃO DA DINÂMICA]",
+      "premiado": "",
+      "cargo": "",
+      "horario": "",
+      "frases": [],
+      "video": "",
+      "descricao": "",
+      "homenageados": [],
+      "aviso": "",
+      "info": ""
+    },
+    {
+      "chave": "rot-34",
+      "tipo": "FASE",
+      "categoria": "Agradecimentos e Encerramento",
+      "fala": "Estamos chegando ao final da nossa Manhã de Reconhecimento Ômega Service 2026.\nHoje celebramos muito mais do que certificados e homenagens. Celebramos pessoas, histórias, dedicação, compromisso e a força de uma equipe que constrói resultados todos os dias.\nA cada colaborador homenageado, nossos parabéns!\nA todos os profissionais que fazem parte da Ômega Service, nosso muito obrigado. Cada contribuição é importante e cada pessoa tem seu papel nessa caminhada.\nAgradecemos à gestão da Ômega Service, aos representantes da Vale, aos organizadores e a todos que contribuíram para a realização deste momento.\nQue possamos continuar construindo uma história de crescimento, parceria, segurança, respeito e excelência.\nMuito obrigado pela presença de todos!\nE que venham novas conquistas!",
+      "premiado": "",
+      "cargo": "",
+      "horario": "",
+      "frases": [],
+      "video": "",
+      "descricao": "",
+      "homenageados": [],
+      "aviso": "",
+      "info": ""
+    },
+    {
+      "chave": "rot-35",
+      "tipo": "FASE",
+      "categoria": "Confraternização e Fotos",
+      "fala": "Convidamos todos para aproveitar os momentos finais de confraternização, registrar fotografias e celebrar essa manhã especial.\nÔMEGA SERVICE – RECONHECER PESSOAS É VALORIZAR CONQUISTAS!",
+      "info": "Reconhecer pessoas é valorizar conquistas!",
+      "premiado": "",
+      "cargo": "",
+      "horario": "",
+      "frases": [],
+      "video": "",
+      "descricao": "",
+      "homenageados": [],
+      "aviso": ""
+    }
+  ]
+}

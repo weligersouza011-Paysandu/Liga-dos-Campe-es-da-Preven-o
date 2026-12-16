@@ -94,7 +94,8 @@ export const api = {
     request(`/admin/activities/${id}/final`, { method: 'PATCH', body: { ehFinal }, auth: true }),
 
   // --- Reconhecimentos (cerimônia de premiação) ---
-  getReconhecimentos: () => request('/admin/reconhecimentos', { auth: true }),
+  /** `visao: 'telao'` omite fala e aviso (privados). */
+  getReconhecimentos: (visao) => request(`/admin/reconhecimentos${visao ? `?visao=${visao}` : ''}`, { auth: true }),
   createReconhecimento: (item) => request('/admin/reconhecimentos', { method: 'POST', body: item, auth: true }),
   updateReconhecimento: (id, item) =>
     request(`/admin/reconhecimentos/${id}`, { method: 'PUT', body: item, auth: true }),

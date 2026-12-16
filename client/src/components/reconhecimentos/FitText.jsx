@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef } from 'react';
  * Texto que se ajusta ao espaço: parte do tamanho máximo (em vmin) e reduz
  * até caber na caixa (largura e altura do contêiner), sem cortar nem estourar.
  */
-export default function FitText({ children, max = 9, min = 2.2, className = '', style = {}, esquerda = false }) {
+export default function FitText({ children, max = 9, min = 2.2, className = '', style = {}, esquerda = false, refit = 0 }) {
   const box = useRef(null);
   const txt = useRef(null);
 
@@ -30,7 +30,7 @@ export default function FitText({ children, max = 9, min = 2.2, className = '', 
     document.fonts?.ready?.then(fit);
     window.addEventListener('resize', fit);
     return () => window.removeEventListener('resize', fit);
-  }, [children, max, min]);
+  }, [children, max, min, refit]);
 
   return (
     <div ref={box} className={`flex h-full w-full items-center ${esquerda ? 'justify-start' : 'justify-center'} ${className}`} style={style}>
