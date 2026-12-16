@@ -272,3 +272,22 @@ CREATE TABLE IF NOT EXISTS reconhecimentos (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 CREATE INDEX IF NOT EXISTS idx_reconhecimentos_ordem ON reconhecimentos (ordem, id);
+
+-- ==========================================================================
+-- CERIMÔNIA - roteiro com fases e reconhecimentos (evolui `reconhecimentos`).
+-- Idempotente e sem perda: itens existentes continuam como RECONHECIMENTO.
+--   tipo = 'FASE'          -> categoria = título do letreiro, premiado = nome (opcional)
+--   tipo = 'RECONHECIMENTO'-> categoria + premiado, como antes
+-- ==========================================================================
+ALTER TABLE reconhecimentos ADD COLUMN IF NOT EXISTS tipo  VARCHAR(20) NOT NULL DEFAULT 'RECONHECIMENTO';
+ALTER TABLE reconhecimentos ADD COLUMN IF NOT EXISTS cargo VARCHAR(160);
+ALTER TABLE reconhecimentos ADD COLUMN IF NOT EXISTS info  VARCHAR(400);
+ALTER TABLE reconhecimentos ALTER COLUMN premiado DROP NOT NULL;
+
+CREATE TABLE IF NOT EXISTS cerimonia_config (
+  id                 INTEGER PRIMARY KEY DEFAULT 1,
+  abertura_auto      BOOLEAN NOT NULL DEFAULT TRUE,
+  encerramento_auto  BOOLEAN NOT NULL DEFAULT TRUE,
+  CONSTRAINT cerimonia_config_singleton CHECK (id = 1)
+);
+INSERT INTO cerimonia_config (id) VALUES (1) ON CONFLICT (id) DO NOTHING;

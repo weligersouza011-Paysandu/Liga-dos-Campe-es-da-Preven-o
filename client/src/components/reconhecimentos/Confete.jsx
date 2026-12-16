@@ -2,7 +2,8 @@ import { useEffect, useRef } from 'react';
 
 import useReducedMotion from './useReducedMotion.js';
 
-const CORES = ['#F2C14E', '#FFE19A', '#35D6FF', '#1F6FEB', '#FFFFFF', '#FF5A8A', '#2EE59D'];
+// vermelho Omega, branco e dourado
+const CORES = ['#D63A56', '#9B142D', '#FFFFFF', '#F2C14E', '#FFE19A', '#F2C14E', '#FF8095'];
 
 /**
  * Chuva de confetes em canvas: uma rajada forte vinda dos lados e do topo,

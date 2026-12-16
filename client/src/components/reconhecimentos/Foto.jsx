@@ -15,7 +15,7 @@ export function iniciais(nome = '') {
  * respeitando o enquadramento salvo (posição X/Y em % e zoom).
  * Sem foto: avatar elegante com as iniciais.
  */
-export default function Foto({ foto, nome, x = 50, y = 50, zoom = 1, className = '' }) {
+export default function Foto({ foto, nome, x = 50, y = 50, zoom = 1, className = '', semAvatar = false }) {
   if (foto) {
     return (
       <img
@@ -31,6 +31,7 @@ export default function Foto({ foto, nome, x = 50, y = 50, zoom = 1, className =
       />
     );
   }
+  if (semAvatar) return null;
   return (
     <div
       className={`rc-avatar flex h-full w-full items-center justify-center ${className}`}

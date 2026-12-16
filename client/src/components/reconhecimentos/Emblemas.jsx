@@ -18,8 +18,8 @@ function Defs({ id }) {
         <stop offset="1" stopColor="#C98F1E" />
       </linearGradient>
       <linearGradient id={`${id}-blue`} x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="#35D6FF" />
-        <stop offset="1" stopColor="#1F6FEB" />
+        <stop offset="0" stopColor="#C8304D" />
+        <stop offset="1" stopColor="#9B142D" />
       </linearGradient>
       <linearGradient id={`${id}-glint`} x1="0" y1="0" x2="1" y2="0">
         <stop offset="0" stopColor="#fff" stopOpacity="0" />
@@ -75,7 +75,7 @@ export function Trofeu({ className = '' }) {
   );
 }
 
-/** Medalha original: fita azul Omega e disco dourado com estrela. */
+/** Medalha original: fita vermelha Omega e disco dourado com estrela. */
 export function Medalha({ className = '' }) {
   const id = useId().replace(/:/g, '');
   return (
@@ -87,7 +87,7 @@ export function Medalha({ className = '' }) {
       {/* fita */}
       <path d="M52 6 H104 L132 100 H86 Z" fill={`url(#${id}-blue)`} />
       <path d="M148 6 H96 L68 100 H114 Z" fill="#fff" opacity="0.92" />
-      <path d="M96 6 H104 L132 100 H124 Z" fill="#1F6FEB" opacity="0.55" />
+      <path d="M96 6 H104 L132 100 H124 Z" fill="#6E0F20" opacity="0.55" />
       {/* disco */}
       <circle cx="100" cy="150" r="64" fill={`url(#${id}-gold2)`} />
       <circle cx="100" cy="150" r="56" fill={`url(#${id}-gold)`} />

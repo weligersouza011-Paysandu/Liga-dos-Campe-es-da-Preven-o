@@ -66,6 +66,7 @@ app.get('/api/ping', pong);
 app.use('/api/health', healthRouter);
 app.use('/api/auth', authRouter);
 app.use('/api/admin/reconhecimentos', reconhecimentosRouter);
+app.use('/api/admin/cerimonia', reconhecimentosRouter);
 app.use('/api/admin', adminRouter);
 app.use('/api/teams', teamsRouter);
 app.use('/api/participants', playerRouter);

@@ -8,7 +8,7 @@ import SpinTab from '../components/admin/SpinTab.jsx';
 import LivePlaylistTab from '../components/admin/LivePlaylistTab.jsx';
 import ActivityFormTab from '../components/admin/ActivityFormTab.jsx';
 import ParticipantsTab from '../components/admin/ParticipantsTab.jsx';
-import ReconhecimentosTab from '../components/admin/ReconhecimentosTab.jsx';
+import CerimoniaTab from '../components/admin/CerimoniaTab.jsx';
 import api, { getToken, setToken } from '../services/api.js';
 import socket from '../services/socket.js';
 
@@ -18,7 +18,7 @@ const TABS = [
   { value: 'live', label: 'Ao Vivo & Playlist' },
   { value: 'form', label: 'Novo Desafio' },
   { value: 'participants', label: 'Matrículas (~100)' },
-  { value: 'reconhecimentos', label: 'Reconhecimentos' },
+  { value: 'cerimonia', label: 'Cerimônia' },
 ];
 
 /**
@@ -42,7 +42,7 @@ export default function AdminHost() {
   const [connState, setConnState] = useState(socket.connected ? 'online' : 'offline');
 
   const [tab, setTab] = useState(() =>
-    new URLSearchParams(window.location.search).get('aba') === 'reconhecimentos' ? 'reconhecimentos' : 'spin'
+    ['cerimonia', 'reconhecimentos'].includes(new URLSearchParams(window.location.search).get('aba')) ? 'cerimonia' : 'spin'
   );
   const [activities, setActivities] = useState([]);
   const [participants, setParticipants] = useState([]);
@@ -381,7 +381,7 @@ export default function AdminHost() {
         <ParticipantsTab participants={participants} onReload={reloadParticipants} />
       )}
 
-      {tab === 'reconhecimentos' && <ReconhecimentosTab />}
+      {tab === 'cerimonia' && <CerimoniaTab />}
     </main>
   );
 }

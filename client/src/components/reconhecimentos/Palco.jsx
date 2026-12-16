@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 
 import useReducedMotion from './useReducedMotion.js';
 
+// vermelho, branco e dourado (identidade Omega)
+const CORES = ['255,224,140', '255,214,120', '255,255,255', '255,150,165', '242,193,78'];
+
 /**
  * Fundo de palco: gradiente escuro, holofotes em movimento (CSS) e
  * partículas douradas flutuando (canvas, com teto de 1.5x de pixel ratio).
@@ -27,6 +30,7 @@ export default function Palco({ intensidade = 1 }) {
       vy: 0.15 + Math.random() * 0.55,
       vx: (Math.random() - 0.5) * 0.25,
       a: 0.25 + Math.random() * 0.65,
+      c: CORES[(Math.random() * CORES.length) | 0],
       ph: Math.random() * 6.28,
       tw: 0.5 + Math.random() * 1.5,
     });
@@ -52,8 +56,8 @@ export default function Palco({ intensidade = 1 }) {
         }
         const tw = 0.55 + 0.45 * Math.sin(t / 1000 * p.tw + p.ph);
         const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
-        g.addColorStop(0, `rgba(255,226,140,${p.a * tw})`);
-        g.addColorStop(1, 'rgba(255,200,80,0)');
+        g.addColorStop(0, `rgba(${p.c},${p.a * tw})`);
+        g.addColorStop(1, `rgba(${p.c},0)`);
         ctx.fillStyle = g;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r * 4, 0, 6.283);
@@ -73,7 +77,7 @@ export default function Palco({ intensidade = 1 }) {
   }, [reduced, intensidade]);
 
   return (
-    <div className="rc-palco" aria-hidden="true">
+    <div className="rc-palco cer-tema" aria-hidden="true">
       <div className="rc-palco-glow" />
       {/* Fundo de palco opcional (Google Flow): coloque client/public/palco-reconhecimentos.mp4. Sem o arquivo, nada aparece. */}
       {!reduced && (

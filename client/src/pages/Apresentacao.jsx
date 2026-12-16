@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, Volume2, VolumeX, X } from 'lucide-react';
+import { AlertTriangle, ChevronLeft, ChevronRight, Volume2, VolumeX, X } from 'lucide-react';
 
 import api from '../services/api.js';
 import Palco from '../components/reconhecimentos/Palco.jsx';
@@ -9,19 +9,25 @@ import FitText from '../components/reconhecimentos/FitText.jsx';
 import Foto from '../components/reconhecimentos/Foto.jsx';
 import { EMBLEMAS } from '../components/reconhecimentos/Emblemas.jsx';
 import { liberarAudio, tocar } from '../components/reconhecimentos/somPremiacao.js';
+import '../components/reconhecimentos/cerimonia-tema.css';
 import '../components/reconhecimentos/reconhecimentos.css';
 
 const TRAVA_MS = 550; // evita que cliques rápidos pulem telas
-const VOLTA = '/admin?aba=reconhecimentos';
+const VOLTA = '/admin?aba=cerimonia';
 
-/** Sequência: abertura, (suspense + revelação) por premiado, encerramento. */
-function montarPassos(items, soUm) {
-  if (soUm) return items.flatMap((_, i) => [{ tipo: 'suspense', i }, { tipo: 'revelacao', i }]);
-  return [
-    { tipo: 'abertura' },
-    ...items.flatMap((_, i) => [{ tipo: 'suspense', i }, { tipo: 'revelacao', i }]),
-    { tipo: 'final' },
-  ];
+/**
+ * Sequência na ordem do roteiro. Fase = 1 tela; reconhecimento = suspense + revelação.
+ * Abertura/encerramento automáticos seguem os interruptores e não entram em prévia de 1 item.
+ */
+function montarPassos(items, soUm, config) {
+  const p = [];
+  if (!soUm && config.aberturaAuto) p.push({ tipo: 'abertura' });
+  items.forEach((it, i) => {
+    if (it.tipo === 'FASE') p.push({ tipo: 'fase', i });
+    else p.push({ tipo: 'suspense', i }, { tipo: 'revelacao', i });
+  });
+  if (!soUm && config.encerramentoAuto) p.push({ tipo: 'final' });
+  return p;
 }
 
 /** Carrega e decodifica as fotos antes de começar (com limite de tempo). */
@@ -56,7 +62,7 @@ function Logo({ altura }) {
       src="/omega-logo.png"
       alt="Omega Service"
       className="rounded-3xl bg-white object-contain"
-      style={{ height: altura, padding: '1.2vmin', boxShadow: '0 0 5vmin rgba(255,226,140,.45)' }}
+      style={{ height: altura, padding: '1.2vmin', boxShadow: '0 0 0 0.5vmin #f2c14e, 0 0 6vmin rgba(255,200,100,.55)' }}
     />
   );
 }
@@ -71,8 +77,8 @@ function Abertura() {
         <FitText max={8} className="rc-prata">Liga dos Campeões da Prevenção</FitText>
       </div>
       <div className="rc-in rc-linha" style={{ '--d': '1.2s' }} />
-      <p className="rc-in rc-selo rc-dourado" style={{ '--d': '1.5s', '--t': '1.2s', fontSize: 'clamp(22px, 6.2vmin, 90px)' }}>
-        Reconhecimentos
+      <p className="rc-in rc-selo" style={{ '--d': '1.5s', '--t': '1.2s', fontSize: 'clamp(18px, 5vmin, 72px)', letterSpacing: '0.35em' }}>
+        Cerimônia de Reconhecimentos
       </p>
     </div>
   );
@@ -87,7 +93,7 @@ function Suspense({ item }) {
       <div style={{ width: 'min(90vw, 1600px)', height: '46vh' }}>
         <div className="rc-respira">
           <div className="rc-impacto h-full w-full">
-            <FitText max={15} min={3} className="rc-dourado font-extrabold uppercase">
+            <FitText max={15} min={3} className="rc-titulo font-extrabold uppercase">
               {item.categoria}
             </FitText>
           </div>
@@ -103,6 +109,52 @@ function Suspense({ item }) {
   );
 }
 
+function Fase({ item }) {
+  const { w, h } = useViewport();
+  const vertical = w / h < 1 || w < 760;
+  const temFoto = Boolean(item.foto);
+  const esquerda = temFoto && !vertical;
+  const { premiado: nome, cargo, info } = item;
+  const outros = Boolean(nome || cargo || info);
+  return (
+    <div className="rc-tela !p-0">
+      <div className="rc-fase-brilho" />
+      <div className={`rc-fase ${temFoto ? 'com-foto' : 'sem-foto'}`}>
+        {temFoto && (
+          <div className="rc-fase-foto">
+            <div>
+              <Foto foto={item.foto} nome={nome} x={item.fotoX} y={item.fotoY} zoom={item.fotoZoom} semAvatar />
+            </div>
+          </div>
+        )}
+        <div className="rc-fase-texto">
+          <div className="rc-fase-titulo">
+            <FitText esquerda={esquerda} max={temFoto ? 11 : outros ? 16 : 22} min={2.4} className="rc-prata rc-titulo">
+              {item.categoria}
+            </FitText>
+          </div>
+          {outros && <div className="rc-fase-barra" />}
+          {nome && (
+            <div className="rc-fase-item" style={{ '--d': '0.95s', height: '10vh' }}>
+              <FitText esquerda={esquerda} max={6.5} min={2} className="font-extrabold text-white">{nome}</FitText>
+            </div>
+          )}
+          {cargo && (
+            <div className="rc-fase-item" style={{ '--d': '1.15s', height: '5vh' }}>
+              <FitText esquerda={esquerda} max={3.2} min={1.5} className="rc-fase-cargo">{cargo}</FitText>
+            </div>
+          )}
+          {info && (
+            <div className="rc-fase-item" style={{ '--d': '1.35s', height: '15vh' }}>
+              <FitText esquerda={esquerda} max={3.6} min={1.6} className="rc-fase-info">{info}</FitText>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Revelacao({ item, indice }) {
   const Emblema = EMBLEMAS[indice % EMBLEMAS.length];
   return (
@@ -111,7 +163,7 @@ function Revelacao({ item, indice }) {
       <Confete atraso={1.0} />
       <div className="rc-tela gap-[2vh]" style={{ '--foto': 'min(40vh, 62vw)' }}>
         <div className="rc-in" style={{ '--d': '0.5s', width: 'min(90vw, 1400px)', height: '6.5vh' }}>
-          <FitText max={4} min={1.6} className="rc-selo rc-dourado !tracking-[0.2em] font-bold uppercase">
+          <FitText max={4} min={1.6} className="rc-selo !tracking-[0.2em] font-bold uppercase">
             {item.categoria}
           </FitText>
         </div>
@@ -141,6 +193,7 @@ function Revelacao({ item, indice }) {
 function Encerramento({ items }) {
   const { w, h } = useViewport();
   const n = Math.max(1, items.length);
+  const temGaleria = items.length > 0;
   const celula = Math.sqrt((w * 0.92 * h * 0.5) / n);
   const sz = Math.max(48, Math.min(280, celula * 0.7));
   return (
@@ -153,7 +206,7 @@ function Encerramento({ items }) {
         <div className="rc-in" style={{ '--d': '0.6s' }}>
           <Logo altura="11vh" />
         </div>
-        <div className="rc-galeria rc-in" style={{ '--d': '1s', '--sz': `${sz}px` }}>
+        {temGaleria && <div className="rc-galeria rc-in" style={{ '--d': '1s', '--sz': `${sz}px` }}>
           {items.map((it, i) => (
             <div key={it.id} className="rc-mini rc-in" style={{ '--d': `${1.1 + i * 0.07}s`, '--a': 'rc-fade' }}>
               <div className="rc-mini-foto">
@@ -164,7 +217,7 @@ function Encerramento({ items }) {
               <span className="rc-mini-nome" style={{ fontSize: Math.max(11, sz * 0.13) }}>{it.premiado}</span>
             </div>
           ))}
-        </div>
+        </div>}
       </div>
     </>
   );
@@ -173,11 +226,13 @@ function Encerramento({ items }) {
 export default function Apresentacao() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
-  const soId = Number(params.get('item')) || null;
+  const soId = Number(params.get('item')) || null; // prévia de um item
+  const deId = Number(params.get('de')) || null; // começar a partir de um item
 
   const [estado, setEstado] = useState('carregando'); // carregando | ok | vazio | erro
   const [erro, setErro] = useState('');
   const [items, setItems] = useState([]);
+  const [config, setConfig] = useState({ aberturaAuto: true, encerramentoAuto: true });
   const [idx, setIdx] = useState(0);
   const [somLigado, setSomLigado] = useState(false);
   const [parado, setParado] = useState(false);
@@ -194,7 +249,13 @@ export default function Apresentacao() {
         if (!lista.length) return vivo && setEstado('vazio');
         await precarregar(lista);
         if (!vivo) return undefined;
+        const cfg = { aberturaAuto: data.config?.aberturaAuto !== false, encerramentoAuto: data.config?.encerramentoAuto !== false };
+        setConfig(cfg);
         setItems(lista);
+        if (deId && !soId) {
+          const k = montarPassos(lista, false, cfg).findIndex((x) => x.i !== undefined && lista[x.i].id === deId);
+          if (k > 0) setIdx(k);
+        }
         return setEstado('ok');
       })
       .catch((e) => {
@@ -205,9 +266,9 @@ export default function Apresentacao() {
     return () => {
       vivo = false;
     };
-  }, [soId]);
+  }, [soId, deId]);
 
-  const passos = useMemo(() => montarPassos(items, Boolean(soId)), [items, soId]);
+  const passos = useMemo(() => montarPassos(items, Boolean(soId), config), [items, soId, config]);
   const passo = passos[idx];
 
   const sair = useCallback(() => {
@@ -236,7 +297,7 @@ export default function Apresentacao() {
   // Som acompanha cada tela (só se ligado).
   useEffect(() => {
     if (!somLigado || !passo) return;
-    tocar(passo.tipo === 'abertura' ? 'abertura' : passo.tipo === 'final' ? 'final' : passo.tipo === 'suspense' ? 'suspense' : 'revelacao');
+    tocar({ abertura: 'abertura', final: 'final', suspense: 'suspense', fase: 'abertura' }[passo.tipo] || 'revelacao');
   }, [idx, somLigado]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Teclado de passador de slides.
@@ -296,25 +357,25 @@ export default function Apresentacao() {
 
   if (estado !== 'ok') {
     return (
-      <div className="rc-root">
+      <div className="rc-root cer-tema">
         <Palco intensidade={0.5} />
         <div className="rc-tela gap-6">
           {estado === 'carregando' && <p className="rc-selo text-xl">Preparando a cerimônia…</p>}
           {estado === 'vazio' && (
             <>
-              <p className="rc-dourado text-4xl font-black uppercase">Nada para apresentar ainda</p>
-              <p className="max-w-xl text-lg text-silver/80">Cadastre o primeiro reconhecimento na aba Reconhecimentos e volte aqui.</p>
+              <p className="text-4xl font-black uppercase text-white">Nada para apresentar ainda</p>
+              <p className="max-w-xl text-lg" style={{ color: "var(--cer-mute)" }}>Monte o roteiro na aba Cerimônia e volte aqui.</p>
             </>
           )}
           {estado === 'erro' && (
             <>
-              <p className="rc-dourado text-3xl font-black uppercase">Não foi possível carregar</p>
-              <p className="max-w-xl text-lg text-silver/80">{erro || 'Verifique a conexão.'} Entre pela mesa de controle e abra a apresentação de lá.</p>
+              <p className="text-3xl font-black uppercase text-white">Não foi possível carregar</p>
+              <p className="cer-erro max-w-xl text-lg"><AlertTriangle className="h-5 w-5" /><span>{erro || 'Verifique a conexão.'} Entre pela mesa de controle e abra a apresentação de lá.</span></p>
             </>
           )}
           {estado !== 'carregando' && (
-            <Link to={VOLTA} className="btn-gold" onClick={() => document.fullscreenElement && document.exitFullscreen?.()}>
-              Voltar para Reconhecimentos
+            <Link to={VOLTA} className="cer-btn cer-btn-primary cer-btn-lg" onClick={() => document.fullscreenElement && document.exitFullscreen?.()}>
+              Voltar para a Cerimônia
             </Link>
           )}
         </div>
@@ -325,7 +386,7 @@ export default function Apresentacao() {
   const total = passos.length;
   return (
     <div
-      className={`rc-root ${parado ? 'rc-idle' : ''}`}
+      className={`rc-root cer-tema ${parado ? 'rc-idle' : ''}`}
       onClick={() => mover(1)}
       role="presentation"
     >
@@ -335,8 +396,9 @@ export default function Apresentacao() {
       <div key={idx} className="absolute inset-0">
         {passo.tipo === 'abertura' && <Abertura />}
         {passo.tipo === 'suspense' && <Suspense item={items[passo.i]} />}
-        {passo.tipo === 'revelacao' && <Revelacao item={items[passo.i]} indice={passo.i} />}
-        {passo.tipo === 'final' && <Encerramento items={items} />}
+        {passo.tipo === 'fase' && <Fase item={items[passo.i]} />}
+        {passo.tipo === 'revelacao' && <Revelacao item={items[passo.i]} indice={items.slice(0, passo.i).filter((x) => x.tipo !== 'FASE').length} />}
+        {passo.tipo === 'final' && <Encerramento items={items.filter((x) => x.tipo !== 'FASE')} />}
       </div>
 
       <div className="rc-progresso" style={{ width: `${((idx + 1) / total) * 100}%` }} />
@@ -348,7 +410,7 @@ export default function Apresentacao() {
         <button type="button" className="rc-btn" aria-label="Avançar" onClick={parar(() => mover(1))} disabled={idx === total - 1} style={{ opacity: idx === total - 1 ? 0.4 : 1 }}>
           <ChevronRight className="h-6 w-6" />
         </button>
-        <span className="ml-2 text-sm font-semibold tabular-nums text-silver/80">{idx + 1} / {total}</span>
+        <span className="ml-2 text-sm font-semibold tabular-nums text-white/90">{idx + 1} / {total}</span>
       </div>
       <div className="rc-ctrl right-4 top-4 flex items-center gap-2">
         <button type="button" className="rc-btn" aria-label={somLigado ? 'Desligar som' : 'Ligar som'} aria-pressed={somLigado} onClick={alternarSom}>

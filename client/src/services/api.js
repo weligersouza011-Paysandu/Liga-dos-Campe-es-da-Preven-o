@@ -99,6 +99,10 @@ export const api = {
   updateReconhecimento: (id, item) =>
     request(`/admin/reconhecimentos/${id}`, { method: 'PUT', body: item, auth: true }),
   deleteReconhecimento: (id) => request(`/admin/reconhecimentos/${id}`, { method: 'DELETE', auth: true }),
+  duplicateReconhecimento: (id) =>
+    request(`/admin/reconhecimentos/${id}/duplicate`, { method: 'POST', auth: true }),
+  saveCerimoniaConfig: (config) =>
+    request('/admin/cerimonia/config', { method: 'PUT', body: config, auth: true }),
   reorderReconhecimentos: (orderedIds) =>
     request('/admin/reconhecimentos/reorder', { method: 'PUT', body: { orderedIds }, auth: true }),
 

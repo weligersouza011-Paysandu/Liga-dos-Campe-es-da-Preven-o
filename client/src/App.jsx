@@ -7,7 +7,8 @@ import Apresentacao from './pages/Apresentacao.jsx';
 
 export default function App() {
   // A cerimônia de reconhecimentos tem seu próprio som: sem a música de fundo.
-  const cerimonia = useLocation().pathname.startsWith('/reconhecimentos');
+  const cerimonia = /^\/(cerimonia|reconhecimentos)/.test(useLocation().pathname);
+  const { search } = useLocation();
   return (
     <>
     {!cerimonia && <Music />}
@@ -19,7 +20,9 @@ export default function App() {
       {/* Mesa de controle do ADM */}
       <Route path="/admin" element={<AdminHost />} />
       {/* Cerimônia de reconhecimentos (tela cheia, sem menu) */}
-      <Route path="/reconhecimentos/apresentar" element={<Apresentacao />} />
+      <Route path="/cerimonia/apresentar" element={<Apresentacao />} />
+      {/* rota antiga: redireciona mantendo os parâmetros */}
+      <Route path="/reconhecimentos/apresentar" element={<Navigate to={`/cerimonia/apresentar${search}`} replace />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
     </>

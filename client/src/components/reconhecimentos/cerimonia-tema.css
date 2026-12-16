@@ -1,0 +1,81 @@
+/* ==========================================================================
+   Tema OMEGA da Cerimônia (organizador + apresentação).
+   Isolado em .cer-tema: nada aqui vaza para o jogo (azul) nem para outras abas.
+   Vermelho da marca extraído da logo oficial (omega-logo.png): rgb(155, 20, 45).
+   ========================================================================== */
+.cer-tema {
+  --cer-red: #9b142d;          /* vermelho Omega (logo) */
+  --cer-red-light: #d63a56;    /* realces */
+  --cer-red-mid: #7d1024;
+  --cer-red-deep: #5a0b1b;     /* superfícies */
+  --cer-red-night: #3d0713;    /* fundo */
+  --cer-red-black: #26030b;    /* profundidade */
+  --cer-white: #ffffff;
+  --cer-rose: #f6e9ec;         /* neutro claro */
+  --cer-mute: #d2b9be;         /* texto secundário (contraste AA sobre o fundo) */
+  --cer-line: rgba(242, 193, 78, 0.38);   /* filete dourado */
+  --cer-gold: #f2c14e;         /* detalhes de elegância: filetes, molduras, ornamentos, troféu e medalha */
+  --cer-gold-light: #ffe19a;
+  --cer-alert: #ff7a2f;        /* excluir/erros: laranja-alerta, distinto da marca */
+  --cer-alert-bg: rgba(255, 122, 47, 0.14);
+  color: var(--cer-white);
+}
+
+/* ---------- organizador (aba) ---------- */
+.cer-wrap {
+  display: flex; flex-direction: column; gap: 1.1rem;
+  padding: 1.1rem; border-radius: 1.25rem;
+  background:
+    radial-gradient(80% 50% at 50% 0%, rgba(214, 58, 86, 0.55), transparent 70%),
+    linear-gradient(180deg, #7a0f24, var(--cer-red) 18%, var(--cer-red-mid) 55%, var(--cer-red-night));
+  border: 1px solid var(--cer-gold);
+  box-shadow: 0 0 0 3px rgba(242, 193, 78, 0.12), 0 12px 40px -12px rgba(0, 0, 0, 0.7);
+}
+.cer-panel { border-radius: 1rem; border: 1px solid var(--cer-line); background: rgba(38, 3, 11, 0.55); padding: 1.1rem 1.25rem; box-shadow: inset 0 1px 0 rgba(255, 225, 154, 0.18); }
+.cer-h { font-weight: 800; color: var(--cer-white); }
+.cer-h-ouro { color: var(--cer-gold-light); }
+.cer-sub { color: var(--cer-mute); font-size: 0.875rem; }
+
+.cer-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; border-radius: 9999px; padding: 0.7rem 1.25rem; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: background 0.2s, transform 0.1s, border-color 0.2s; border: 1px solid transparent; color: var(--cer-white); }
+.cer-btn:active { transform: scale(0.98); }
+.cer-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.cer-btn:focus-visible, .cer-icon-btn:focus-visible, .cer-field:focus-visible { outline: 2px solid var(--cer-white); outline-offset: 2px; }
+.cer-btn-primary { background: linear-gradient(180deg, var(--cer-red-light), var(--cer-red)); border-color: var(--cer-gold); box-shadow: 0 6px 22px -8px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 225, 154, 0.5); }
+.cer-btn-primary:hover:not(:disabled) { background: linear-gradient(180deg, #e84a66, var(--cer-red-light)); }
+.cer-btn-ghost { background: rgba(38, 3, 11, 0.35); border-color: rgba(242, 193, 78, 0.6); color: var(--cer-gold-light); }
+.cer-btn-ghost:hover:not(:disabled) { background: rgba(242, 193, 78, 0.16); }
+.cer-btn-lg { padding: 0.9rem 2rem; font-size: 1.15rem; }
+
+.cer-field { width: 100%; border-radius: 0.75rem; border: 1px solid rgba(242, 193, 78, 0.35); background: var(--cer-red-black); color: var(--cer-white); padding: 0.7rem 0.9rem; font-size: 1rem; outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
+.cer-field:focus { border-color: var(--cer-gold); box-shadow: 0 0 0 3px rgba(242, 193, 78, 0.35); }
+.cer-field::placeholder { color: rgba(210, 185, 190, 0.6); }
+.cer-label { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.85rem; color: var(--cer-gold-light); font-weight: 600; }
+.cer-opt { font-weight: 500; opacity: 0.75; font-size: 0.75rem; }
+
+.cer-icon-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; min-width: 2.25rem; height: 2.25rem; padding: 0 0.5rem; border-radius: 0.6rem; border: 1px solid transparent; background: transparent; color: var(--cer-gold-light); cursor: pointer; font-size: 0.8rem; font-weight: 700; transition: background 0.15s; }
+.cer-icon-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.12); }
+.cer-icon-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.cer-icon-btn.cer-perigo { color: var(--cer-alert); border-color: rgba(255, 122, 47, 0.45); }
+.cer-icon-btn.cer-perigo:hover { background: var(--cer-alert-bg); }
+
+.cer-erro { display: flex; align-items: flex-start; gap: 0.6rem; border-radius: 0.75rem; border: 1px solid var(--cer-alert); background: var(--cer-alert-bg); color: #ffd2b8; padding: 0.65rem 0.9rem; font-size: 0.9rem; font-weight: 600; }
+.cer-erro svg { color: var(--cer-alert); flex: none; margin-top: 2px; }
+
+/* etiquetas: Fase = contorno, Reconhecimento = preenchida (distintas por forma, ícone e texto) */
+.cer-chip { display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 0.4rem; padding: 0.15rem 0.55rem; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.cer-chip-fase { border: 1.5px solid var(--cer-gold); color: var(--cer-gold-light); background: transparent; }
+.cer-chip-rec { background: linear-gradient(180deg, #f6d173, var(--cer-gold)); color: #4a0a17; border: 1.5px solid #fff1c2; }
+
+/* linhas do roteiro */
+.cer-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.8rem; border-radius: 0.85rem; padding: 0.5rem 0.75rem 0.5rem 0.5rem; transition: box-shadow 0.15s, opacity 0.15s; }
+.cer-row-fase { background: rgba(38, 3, 11, 0.4); border: 1px dashed rgba(242, 193, 78, 0.5); border-left: 6px solid var(--cer-white); min-height: 3.2rem; }
+.cer-row-rec { background: linear-gradient(90deg, rgba(214, 58, 86, 0.38), rgba(38, 3, 11, 0.35)); border: 1px solid rgba(242, 193, 78, 0.55); border-left: 6px solid var(--cer-gold); padding-top: 0.7rem; padding-bottom: 0.7rem; }
+.cer-row.cer-arrastando { opacity: 0.4; }
+.cer-row.cer-alvo { box-shadow: 0 -3px 0 0 var(--cer-gold); }
+.cer-row.cer-alvo-baixo { box-shadow: 0 3px 0 0 var(--cer-gold); }
+.cer-num { width: 1.6rem; text-align: center; font-weight: 800; color: var(--cer-gold-light); font-variant-numeric: tabular-nums; }
+.cer-thumb { flex: none; overflow: hidden; border: 2px solid var(--cer-gold); background: var(--cer-red-deep); }
+.cer-trofeu-ico { color: var(--cer-gold); }
+.cer-vazio { color: var(--cer-mute); }
+.cer-switch { display: flex; align-items: center; gap: 0.6rem; font-size: 0.9rem; color: var(--cer-rose); cursor: pointer; }
+.cer-switch input { width: 1.15rem; height: 1.15rem; accent-color: var(--cer-gold); }
