@@ -93,6 +93,15 @@ export const api = {
   setAdminActivityFinal: (id, ehFinal) =>
     request(`/admin/activities/${id}/final`, { method: 'PATCH', body: { ehFinal }, auth: true }),
 
+  // --- Reconhecimentos (cerimônia de premiação) ---
+  getReconhecimentos: () => request('/admin/reconhecimentos', { auth: true }),
+  createReconhecimento: (item) => request('/admin/reconhecimentos', { method: 'POST', body: item, auth: true }),
+  updateReconhecimento: (id, item) =>
+    request(`/admin/reconhecimentos/${id}`, { method: 'PUT', body: item, auth: true }),
+  deleteReconhecimento: (id) => request(`/admin/reconhecimentos/${id}`, { method: 'DELETE', auth: true }),
+  reorderReconhecimentos: (orderedIds) =>
+    request('/admin/reconhecimentos/reorder', { method: 'PUT', body: { orderedIds }, auth: true }),
+
   // --- Fase 7: reset pós-ensaio (dupla confirmação no cliente) ---
   /** Limpa respostas/pontuações e devolve o jogo ao LOBBY (preserva cadastros). */
   resetGame: (confirm) =>

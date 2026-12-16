@@ -21,6 +21,7 @@ import { seedContent } from '../scripts/seed-content.js';
 import healthRouter from './routes/health.js';
 import authRouter from './routes/auth.js';
 import adminRouter from './routes/admin.js';
+import reconhecimentosRouter from './routes/reconhecimentos.js';
 import teamsRouter, { ensureTeamsSeeded } from './routes/teams.js';
 import playerRouter from './routes/player.js';
 import roundRouter from './routes/round.js';
@@ -64,6 +65,7 @@ app.get('/api/ping', pong);
 // ---- Rotas da API --------------------------------------------------------
 app.use('/api/health', healthRouter);
 app.use('/api/auth', authRouter);
+app.use('/api/admin/reconhecimentos', reconhecimentosRouter);
 app.use('/api/admin', adminRouter);
 app.use('/api/teams', teamsRouter);
 app.use('/api/participants', playerRouter);

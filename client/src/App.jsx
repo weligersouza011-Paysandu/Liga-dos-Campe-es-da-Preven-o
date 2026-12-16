@@ -1,13 +1,16 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 
 import Music from './components/Music.jsx';
 import PlayerMobile from './pages/PlayerMobile.jsx';
 import AdminHost from './pages/AdminHost.jsx';
+import Apresentacao from './pages/Apresentacao.jsx';
 
 export default function App() {
+  // A cerimônia de reconhecimentos tem seu próprio som: sem a música de fundo.
+  const cerimonia = useLocation().pathname.startsWith('/reconhecimentos');
   return (
     <>
-    <Music />
+    {!cerimonia && <Music />}
     <Routes>
       {/* Celular dos participantes */}
       <Route path="/" element={<PlayerMobile />} />
@@ -15,6 +18,8 @@ export default function App() {
       <Route path="/tv" element={<Navigate to="/admin" replace />} />
       {/* Mesa de controle do ADM */}
       <Route path="/admin" element={<AdminHost />} />
+      {/* Cerimônia de reconhecimentos (tela cheia, sem menu) */}
+      <Route path="/reconhecimentos/apresentar" element={<Apresentacao />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
     </>

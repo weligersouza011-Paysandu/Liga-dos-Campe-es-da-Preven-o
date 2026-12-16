@@ -255,3 +255,20 @@ CREATE TABLE IF NOT EXISTS cartas (
   paga           BOOLEAN NOT NULL DEFAULT FALSE,
   UNIQUE (activity_id, participant_id)
 );
+
+-- ==========================================================================
+-- RECONHECIMENTOS - cerimônia de premiação (aba "Reconhecimentos").
+-- A foto fica em `foto` como data URL JPEG já reduzida pelo navegador.
+-- ==========================================================================
+CREATE TABLE IF NOT EXISTS reconhecimentos (
+  id         SERIAL PRIMARY KEY,
+  categoria  VARCHAR(160) NOT NULL,
+  premiado   VARCHAR(160) NOT NULL,
+  foto       TEXT,
+  foto_x     REAL NOT NULL DEFAULT 50,
+  foto_y     REAL NOT NULL DEFAULT 50,
+  foto_zoom  REAL NOT NULL DEFAULT 1,
+  ordem      INTEGER NOT NULL DEFAULT 0,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_reconhecimentos_ordem ON reconhecimentos (ordem, id);
