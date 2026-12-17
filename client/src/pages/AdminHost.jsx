@@ -9,6 +9,7 @@ import LivePlaylistTab from '../components/admin/LivePlaylistTab.jsx';
 import ActivityFormTab from '../components/admin/ActivityFormTab.jsx';
 import ParticipantsTab from '../components/admin/ParticipantsTab.jsx';
 import CerimoniaTab from '../components/admin/CerimoniaTab.jsx';
+import SorteioTab from '../components/admin/SorteioTab.jsx';
 import api, { getToken, setToken } from '../services/api.js';
 import socket from '../services/socket.js';
 
@@ -18,6 +19,7 @@ const TABS = [
   { value: 'live', label: 'Ao Vivo & Playlist' },
   { value: 'form', label: 'Novo Desafio' },
   { value: 'participants', label: 'Matrículas (~100)' },
+  { value: 'sorteio', label: 'Sorteio de Usuários' },
   { value: 'cerimonia', label: 'Cerimônia' },
 ];
 
@@ -380,6 +382,8 @@ export default function AdminHost() {
       {tab === 'participants' && (
         <ParticipantsTab participants={participants} onReload={reloadParticipants} />
       )}
+
+      {tab === 'sorteio' && <SorteioTab participants={participants} />}
 
       {tab === 'cerimonia' && <CerimoniaTab />}
     </main>
