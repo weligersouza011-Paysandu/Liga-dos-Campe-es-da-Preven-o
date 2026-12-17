@@ -53,7 +53,7 @@ export function Suspense({ item }) {
       <div style={{ width: 'min(90vw, 1600px)', height: desc ? '38vh' : '46vh' }}>
         <div className="rc-respira">
           <div className="rc-impacto h-full w-full">
-            <FitText max={15} min={3} className="rc-titulo font-extrabold uppercase">{item.categoria}</FitText>
+            <FitText max={13} min={3} className="rc-titulo font-extrabold uppercase">{item.categoria}</FitText>
           </div>
         </div>
       </div>
@@ -90,7 +90,7 @@ export function Fase({ item, frasesAte = -1 }) {
         <div className="rc-fase-lista">
           {horario}
           <div className="rc-fase-titulo" style={{ width: 'min(92vw, 1500px)', height: frasesAte < 0 ? '46vh' : '15vh', flex: 'none' }}>
-            <FitText refit={frasesAte < 0 ? 0 : 1} max={frasesAte < 0 ? 16 : 8} min={2.4} className="rc-prata rc-titulo">{item.categoria}</FitText>
+            <FitText refit={frasesAte < 0 ? 0 : 1} max={frasesAte < 0 ? 14 : 7.5} min={2.4} className="rc-prata rc-titulo">{item.categoria}</FitText>
           </div>
           <div className="rc-fase-barra" style={{ width: 'min(40vw, 70vh)', background: 'linear-gradient(90deg, transparent, #c98f1e, #fff1c2, #c98f1e, transparent)' }} />
           <ul className="rc-frases">
@@ -124,7 +124,7 @@ export function Fase({ item, frasesAte = -1 }) {
         <div className="rc-fase-texto">
           {horario}
           <div className="rc-fase-titulo">
-            <FitText esquerda={esquerda} max={temFoto ? 11 : outros ? 16 : 22} min={2.4} className="rc-prata rc-titulo">{item.categoria}</FitText>
+            <FitText esquerda={esquerda} max={temFoto ? 10 : outros ? 14 : 17} min={2.4} className="rc-prata rc-titulo">{item.categoria}</FitText>
           </div>
           {outros && <div className="rc-fase-barra" />}
           {nome && (
@@ -185,7 +185,7 @@ function Pessoa({ p, n, Emblema }) {
         <div className="rc-emblema"><Emblema /></div>
       </div>
       <div className="rc-nome-in" style={{ width: n === 1 ? 'min(92vw, 1600px)' : 'calc(var(--foto) * 1.5)', height: n === 1 ? '13vh' : '11vh' }}>
-        <FitText max={n === 1 ? 9 : 5.2} min={2} className="font-extrabold text-white" style={{ textShadow: '0 0.6vmin 2.4vmin rgba(0,0,0,.7)' }}>{p.nome}</FitText>
+        <FitText max={n === 1 ? 8 : 5} min={2} className="font-extrabold text-white" style={{ textShadow: '0 0.6vmin 2.4vmin rgba(0,0,0,.7)' }}>{p.nome}</FitText>
       </div>
     </div>
   );

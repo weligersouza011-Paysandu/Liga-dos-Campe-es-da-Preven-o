@@ -19,7 +19,10 @@ export default function FitText({ children, max = 9, min = 2.2, className = '', 
       t.style.fontSize = `${size}px`;
       t.style.overflowWrap = 'normal'; // palavras inteiras: reduz a fonte antes de quebrar no meio
       let guard = 60;
-      while (guard-- > 0 && size > floor && (t.scrollHeight > el.clientHeight + 1 || t.scrollWidth > el.clientWidth + 1)) {
+      // folga de ~4%: sombras/brilho e arredondamentos não encostam na borda da tela
+      const maxH = el.clientHeight * 0.96;
+      // (largura: o texto já ocupa 100% da caixa, então só vale a comparação exata)
+      while (guard-- > 0 && size > floor && (t.scrollHeight > maxH || t.scrollWidth > el.clientWidth + 1)) {
         size *= 0.94;
         t.style.fontSize = `${size}px`;
       }
@@ -27,9 +30,18 @@ export default function FitText({ children, max = 9, min = 2.2, className = '', 
       if (t.scrollWidth > el.clientWidth + 1) t.style.overflowWrap = 'anywhere';
     };
     fit();
+    // As fontes só carregam quando o texto aparece pela primeira vez: refaz a medida quando chegarem
+    // (senão mede com a fonte reserva, mais estreita, e a palavra estoura depois).
     document.fonts?.ready?.then(fit);
+    document.fonts?.addEventListener?.('loadingdone', fit);
+    const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(fit);
+    ro?.observe(el);
     window.addEventListener('resize', fit);
-    return () => window.removeEventListener('resize', fit);
+    return () => {
+      document.fonts?.removeEventListener?.('loadingdone', fit);
+      ro?.disconnect();
+      window.removeEventListener('resize', fit);
+    };
   }, [children, max, min, refit]);
 
   return (
