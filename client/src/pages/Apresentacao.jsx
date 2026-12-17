@@ -47,6 +47,8 @@ export default function Apresentacao() {
   const [somLigado, setSomLigado] = useState(false);
   const [parado, setParado] = useState(false);
   const trava = useRef(0);
+  const somAtual = useRef(null);
+  const somEscolhido = useRef(false);
   const socketRef = useRef(null);
   const videoRef = useRef(null);
   const posRef = useRef(null);
@@ -128,11 +130,33 @@ export default function Apresentacao() {
   );
 
   // Som acompanha cada tela (só se ligado).
+  // O rufar de tambores segue até o clique que revela; a comemoração toca ao aparecer o reconhecido.
   useEffect(() => {
+    somAtual.current?.parar();
+    somAtual.current = null;
     if (!somLigado || !passo) return;
     const m = { abertura: 'abertura', final: 'final', suspense: 'suspense', revelacao: 'revelacao', fase: 'abertura' };
-    if (m[passo.k]) tocar(m[passo.k]);
+    if (m[passo.k]) somAtual.current = tocar(m[passo.k]);
   }, [idx, somLigado]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => () => somAtual.current?.parar(), []);
+
+  // O navegador só libera o áudio após um gesto: o primeiro clique/tecla liga o som (o botão desliga).
+  useEffect(() => {
+    const ligar = (e) => {
+      if (somEscolhido.current) return;
+      somEscolhido.current = true;
+      if (e.key?.toLowerCase() === 'm') return; // a tecla M já alterna o som
+      if (e.target?.closest?.('button, a')) return; // clique em botão: ele decide
+      liberarAudio();
+      setSomLigado(true);
+    };
+    window.addEventListener('keydown', ligar);
+    window.addEventListener('pointerdown', ligar);
+    return () => {
+      window.removeEventListener('keydown', ligar);
+      window.removeEventListener('pointerdown', ligar);
+    };
+  }, []);
 
   // Teclado de passador de slides.
   useEffect(() => {
@@ -185,6 +209,7 @@ export default function Apresentacao() {
 
   const alternarSom = (e) => {
     e.stopPropagation();
+    somEscolhido.current = true;
     if (!somLigado) liberarAudio();
     setSomLigado((v) => !v);
   };
